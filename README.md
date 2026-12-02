@@ -23,11 +23,12 @@ python3 -m http.server 8000
 | --- | --- |
 | **Resumen** | Objetivo, alcance vigente y propuesto, indicadores del rediseño y cinco reglas de diseño |
 | **Diagnóstico** | Metodología, las 32 actividades clasificadas por desperdicio, tiempos por fase, cinco cuellos de botella y ocho hallazgos con impacto y solución |
-| **Flujo** | Diagrama interactivo comparado: 32 actividades vigentes frente a 13 propuestas, con detalle de responsable, sistema, tiempo, control y norma |
+| **Flujograma** | Diagrama de carriles (ejecutor × fase × tiempo) con retícula de días hábiles, compuertas de decisión, ruta crítica, tabla de secuencia y dos vistas: ejecutor-tiempo y secuencia en zigzag |
+| **Detalle** | Diagrama interactivo comparado: 32 actividades vigentes frente a 13 propuestas, con ficha de responsable, sistema, tiempo, control y norma |
 | **Propuesta** | Reglas duras, decisiones por excepción, trazabilidad AS-IS → TO-BE, matriz de cobertura normativa, palancas de ahorro y rutas especiales (modificación, suspensión, terminación, liquidación) |
 | **Simulador** | Variables de volumen, completitud, umbral del Comité, integración y supervisión, con cálculo del ciclo y del ahorro anual |
 | **Implementación** | Plan de adopción en 24 semanas, indicadores, riesgos y normativa aplicada |
-| **Documento** | Versión imprimible en PDF con resumen ejecutivo, diagnóstico, propuesta, cobertura normativa, riesgos y recomendaciones |
+| **Documento** | Versión imprimible en PDF con resumen ejecutivo, diagnóstico, propuesta, flujograma, tabla de secuencia, cobertura normativa, riesgos y recomendaciones |
 
 ## Estructura
 
@@ -35,7 +36,8 @@ python3 -m http.server 8000
 index.html          Estructura y contenido editorial de las siete secciones
 assets/styles.css   Sistema visual (tipografía editorial, diseño responsive e impresión)
 assets/data-core.js Marco del análisis, metodología y las 32 actividades del procedimiento vigente
-assets/data-tobe.js Propuesta de 13 actividades, trazabilidad, cobertura normativa, riesgos y plan
+assets/data-tobe.js Propuesta de 13 actividades, carriles y ventanas de tiempo del flujograma,
+                    trazabilidad, cobertura normativa, riesgos y plan
 assets/app.js       Motor de la aplicación: navegación, filtros, diagramas, simulador y documento
 ```
 

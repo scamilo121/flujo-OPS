@@ -23,7 +23,8 @@
     <nav class="nav" aria-label="Secciones">
       <button data-view="resumen" class="active">Resumen</button>
       <button data-view="diagnostico">Diagnóstico</button>
-      <button data-view="flujo">Flujo</button>
+      <button data-view="flujograma">Flujograma</button>
+      <button data-view="flujo">Detalle</button>
       <button data-view="propuesta">Propuesta</button>
       <button data-view="simulador">Simulador</button>
       <button data-view="implementacion">Implementación</button>
@@ -56,7 +57,7 @@
           </p>
           <div class="hero-meta" id="heroChips"></div>
           <div style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap">
-            <button class="btn primary" data-go="flujo">Ver el flujo propuesto →</button>
+            <button class="btn primary" data-go="flujograma">Ver el flujograma propuesto →</button>
             <button class="btn" data-go="diagnostico">Leer el diagnóstico</button>
           </div>
         </div>
@@ -324,13 +325,127 @@
   </div>
 </section>
 
+<!-- ============================ FLUJOGRAMA ============================ -->
+<section class="view" id="view-flujograma">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Fase 2 · Modelado</p>
+        <h2>Flujograma de la secuencia propuesta</h2>
+        <p>
+          Carriles por ejecutor, fases en bandas y tiempo estimado por actividad. Cada barra ocupa el tramo
+          de días hábiles en que la actividad se ejecuta; su longitud equivale al tiempo estimado.
+          Las compuertas en rombo son las decisiones que cambian el curso del trámite.
+        </p>
+      </div>
+      <div class="flow-switch" role="tablist" aria-label="Vista del flujograma">
+        <button id="dgmGantt" class="active">Ejecutor y tiempo</button>
+        <button id="dgmFlow">Secuencia</button>
+      </div>
+    </div>
+
+    <div class="dgm" id="dgm">
+      <div class="dgm-legend" id="dgmLegend"></div>
+      <div id="dgmGanttWrap"></div>
+      <div id="dgmFlowWrap" style="display:none"></div>
+      <div class="dgm-foot" id="dgmFoot"></div>
+    </div>
+
+    <div class="dgm-scale-note">
+      <span><b>Escala:</b> 1 día hábil = 1 columna de la retícula. El tramo se reparte en partes iguales
+      entre los días que abarca la actividad.</span>
+      <span><b>Barra rayada:</b> espera atribuible a un tercero (contratista, aseguradora o área de origen).</span>
+      <span><b>Barra atenuada:</b> actividad condicional (C1), solo se ejecuta si la compuerta la activa.</span>
+      <span><b>Compuerta:</b> decisión con dos salidas: curso normal o ruta de excepción.</span>
+    </div>
+
+    <div class="grid g4" style="margin:26px 0">
+      <div class="card flat">
+        <div class="card-num">Ejecutores</div>
+        <div class="kpi-num" style="font-size:38px">6</div>
+        <p class="tiny muted" style="margin:6px 0 0">Carriles, frente a 11 responsables distintos en el procedimiento vigente.</p>
+      </div>
+      <div class="card flat">
+        <div class="card-num">Fases</div>
+        <div class="kpi-num" style="font-size:38px">5</div>
+        <p class="tiny muted" style="margin:6px 0 0">Bandas de la P1 a la P5, de la radicación a las alertas de supervisión.</p>
+      </div>
+      <div class="card flat">
+        <div class="card-num">Actividades</div>
+        <div class="kpi-num" style="font-size:38px">13</div>
+        <p class="tiny muted" style="margin:6px 0 0">Cada una con duración, sistema y control verificable.</p>
+      </div>
+      <div class="card flat">
+        <div class="card-num">Ruta crítica</div>
+        <div class="kpi-num" style="font-size:38px">10,5</div>
+        <p class="tiny muted" style="margin:6px 0 0">días hábiles entre la radicación y la habilitación de la ejecución.</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:16px">
+      <div>
+        <p class="eyebrow">Secuencia cronológica</p>
+        <h3 style="font-family:var(--serif);font-size:22px">Tabla de actividades, ejecutor y tiempo</h3>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <span class="pill">Orden de ejecución</span>
+        <span class="tiny muted">Haga clic en una fila o en una barra para ver la ficha completa.</span>
+        <button class="btn" data-go="flujo">Ver fichas por fase →</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="seq">
+        <thead>
+          <tr>
+            <th>#</th><th>Ejecutor</th><th>Actividad</th><th>Fase</th>
+            <th class="num">Inicio</th><th class="num">Fin</th><th class="num">Días</th><th class="num">h-hombre</th>
+            <th>Control y registro</th><th>Norma</th>
+          </tr>
+        </thead>
+        <tbody id="seqTable"></tbody>
+        <tfoot id="seqFoot"></tfoot>
+      </table>
+    </div>
+
+    <div class="grid g2" style="margin-top:26px">
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:12px">Ruta crítica</h3>
+        <p class="small" style="color:var(--ink-2);margin-bottom:14px">
+          Cadena de actividades que determina la duración total del trámite. Acortar cualquier actividad
+          fuera de esta ruta no reduce el ciclo; acortar una de estas sí.
+        </p>
+        <div class="crit" id="critPath"></div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:12px">Tiempo por fase y por ejecutor</h3>
+        <p class="small" style="color:var(--ink-2);margin-bottom:14px">
+          Distribución de los 10,5 días hábiles. Las actividades en paralelo comparten la banda de tiempo,
+          por lo que la suma de duraciones es mayor que el ciclo total.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fase</th><th>Ventana</th><th class="num">Días</th><th class="num">Actividades</th></tr></thead>
+            <tbody id="faseVentana"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead><tr><th>Ejecutor</th><th class="num">Actividades</th><th class="num">Duración acumulada</th><th class="num">Carga</th></tr></thead>
+            <tbody id="carrilCarga"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ FLUJO ============================ -->
 <section class="view" id="view-flujo">
   <div class="wrap section">
     <div class="section-head">
       <div>
         <p class="eyebrow">Fase 2 · Modelado</p>
-        <h2>El flujo, lado a lado</h2>
+        <h2>El flujo, actividad por actividad</h2>
         <p>
           Cambie entre el procedimiento vigente y la secuencia propuesta. Cada tarjeta abre el detalle de la
           actividad: responsable, sistema, tiempo, controles y base normativa.
@@ -358,7 +473,7 @@
       <div class="card">
         <div class="card-num">Después</div>
         <div class="compare-bar" style="margin:14px 0 10px">
-          <div class="cbar new" style="width:24%">13 act. · 11,5 d</div>
+          <div class="cbar new" style="width:22%">13 act. · 10,5 d</div>
         </div>
         <p class="tiny muted" style="margin:0">Cinco fases, cuatro decisiones, doce traspasos y ejecución paralela donde la norma lo permite.</p>
       </div>
@@ -366,9 +481,9 @@
         <div class="card-num">Impacto esperado</div>
         <div style="display:flex;gap:18px;margin:12px 0 10px">
           <div><b style="font-family:var(--serif);font-size:26px;display:block;line-height:1">−77 %</b><span class="tiny muted">días de ciclo</span></div>
-          <div><b style="font-family:var(--serif);font-size:26px;display:block;line-height:1">−60 %</b><span class="tiny muted">carga interna</span></div>
+          <div><b style="font-family:var(--serif);font-size:26px;display:block;line-height:1">−55 %</b><span class="tiny muted">carga interna</span></div>
         </div>
-        <p class="tiny muted" style="margin:0">49,5 → 11,5 días hábiles · 42,5 → 17 h-hombre por contrato.</p>
+        <p class="tiny muted" style="margin:0">49,5 → 10,5 días hábiles · 42,5 → 19 h-hombre por contrato.</p>
       </div>
       <div class="card">
         <div class="card-num">Lo que no cambia</div>
@@ -468,7 +583,7 @@
           <div class="card flat" style="padding:16px">
             <div class="card-num">Ciclo</div>
             <b style="font-family:var(--serif);font-size:26px">−76,8 %</b>
-            <p class="tiny muted" style="margin:2px 0 0">49,5 → 11,5 días</p>
+            <p class="tiny muted" style="margin:2px 0 0">49,5 → 10,5 días</p>
           </div>
         </div>
       </div>
@@ -504,7 +619,7 @@
         <div id="simControls"></div>
         <div class="note" style="margin-top:18px">
           <b>Supuestos.</b> Ciclo vigente de 49,5 días hábiles con 65 % de solicitudes completas y ciclo
-          propuesto de 11,5 días. En el escenario base, el 15 % de los casos pasa al Comité por excepción.
+          propuesto de 10,5 días. En el escenario base, el 15 % de los casos pasa al Comité por excepción.
           El costo día-paso se estima en $520.000 y la hora-hombre en $38.000, como referencias de
           planeación. Ajuste las variables con los datos reales de la entidad.
         </div>
@@ -646,12 +761,36 @@
 
       <h2>3. Secuencia propuesta</h2>
       <p>
-        La propuesta se organiza en cinco fases y trece actividades. Cada una tiene entrada, salida, control y
+        La propuesta se organiza en cinco fases y trece actividades fijas —más una condicional para la ruta de
+        excepción del Comité—. Cada una tiene entrada, salida, control y
         responsable definidos. Las actividades que la norma no obliga a ejecutar en serie se adelantan en paralelo.
       </p>
       <div id="docTobe"></div>
 
-      <h2>4. Cobertura normativa</h2>
+      <h2>4. Flujograma y tiempos por actividad</h2>
+      <p>
+        Cada barra corresponde al tramo de días hábiles en que la actividad se ejecuta y su longitud equivale
+        al tiempo estimado. La ruta crítica determina el ciclo total de 10,5 días hábiles.
+      </p>
+      <div class="doc-dgm" id="docGantt"></div>
+      <h3>4.1 Secuencia cronológica</h3>
+      <div class="table-wrap avoid">
+        <table class="seq">
+          <thead>
+            <tr><th>#</th><th>Ejecutor</th><th>Actividad</th><th>Fase</th>
+            <th class="num">Inicio</th><th class="num">Fin</th><th class="num">Días</th><th class="num">h-hombre</th><th>Norma</th></tr>
+          </thead>
+          <tbody id="docSeq"></tbody>
+          <tfoot id="docSeqFoot"></tfoot>
+        </table>
+      </div>
+      <p class="footnote">
+        Tiempos en días hábiles. La duración de cada actividad incluye su tiempo de trabajo y la espera
+        atribuible a terceros. Las actividades en paralelo comparten ventana de tiempo, por lo que la suma de
+        duraciones supera el ciclo total.
+      </p>
+
+      <h2>5. Cobertura normativa</h2>
       <p>La siguiente matriz demuestra que ningún requisito legal queda sin responsable en la nueva secuencia.</p>
       <div class="table-wrap avoid">
         <table>
@@ -660,16 +799,16 @@
         </table>
       </div>
 
-      <h2>5. Riesgos de la implementación</h2>
+      <h2>6. Riesgos de la implementación</h2>
       <ul id="docRiesgos"></ul>
 
-      <h2>6. Plan de adopción</h2>
+      <h2>7. Plan de adopción</h2>
       <ul id="docPlan"></ul>
 
-      <h2>7. Marco normativo</h2>
+      <h2>8. Marco normativo</h2>
       <ol style="padding-left:20px" id="docNormas"></ol>
 
-      <h2>8. Recomendaciones</h2>
+      <h2>9. Recomendaciones</h2>
       <ol style="padding-left:20px">
         <li>Adoptar la secuencia de trece actividades mediante una nueva versión del GCOP-P-010, previo
           concepto de la Oficina Jurídica y validación de la Oficina de Control Interno.</li>

@@ -26,7 +26,7 @@ OPS.reglasDuras = [
    ============================================================ */
 OPS.tobe = [
   {
-    n: "A01", fase: "P1", act: "Radicar la solicitud estructurada en el módulo de contratación",
+    n: "A01", fase: "P1", lane: "L1", colabora: ["L2"], ini: 0, fin: 0.75, act: "Radicar la solicitud estructurada en el módulo de contratación",
     resp: "Coordinador del G.I.T., gerente u oficina asesora de origen",
     sys: "Módulo de solicitudes · GCOP-F-039",
     dur: 0.5, wait: 0.25, h: 2.0, paralelo: [],
@@ -38,7 +38,7 @@ OPS.tobe = [
     nota: "Reemplaza las actividades 1 a 9 y la actividad 15: un solo radicado, sin cadena de correos ni hoja de vida previa."
   },
   {
-    n: "A02", fase: "P1", act: "Validar la completitud y crear el expediente único digital",
+    n: "A02", fase: "P1", lane: "L8", colabora: ["L8"], ini: 0.75, fin: 1.25, act: "Validar la completitud y crear el expediente único digital",
     resp: "Sistema (motor de validación) · visto bueno del Coordinador",
     sys: "Módulo de solicitudes · SGD",
     dur: 0.25, wait: 0.25, h: 0.5, paralelo: [],
@@ -50,7 +50,7 @@ OPS.tobe = [
     nota: "Elimina las actividades 10, 15 y 16. El expediente nace con el radicado, no al final del trámite."
   },
   {
-    n: "A03", fase: "P2", act: "Emitir el concepto integral de legalidad, idoneidad y riesgo",
+    n: "A03", fase: "P2", lane: "L2", colabora: ["L3"], ini: 1.25, fin: 4.25, act: "Emitir el concepto integral de legalidad, idoneidad y riesgo",
     resp: "Profesional jurídico asignado del G.I.T. de Contratación",
     sys: "Expediente electrónico",
     dur: 2, wait: 1.0, h: 6.0, paralelo: [],
@@ -62,7 +62,7 @@ OPS.tobe = [
     nota: "Sustituye las actividades 11, 12, 13 y 14 y las decisiones D3–D4. Un solo pronunciamiento sustituye el ciclo de correos y memorandos."
   },
   {
-    n: "A04", fase: "P2", act: "Convocar la subsanación y cerrar observaciones del concepto",
+    n: "A04", fase: "P2", lane: "L2", colabora: ["L1"], ini: 4.25, fin: 5.75, act: "Convocar la subsanación y cerrar observaciones del concepto",
     resp: "Profesional jurídico asignado",
     sys: "Módulo de solicitudes · Notificación electrónica",
     dur: 0.5, wait: 1.0, h: 1.0, paralelo: [],
@@ -74,7 +74,20 @@ OPS.tobe = [
     nota: "Recoge el efecto útil de las actividades 12 y 13 —subsanar— sin el ciclo de correos y memorandos: una sola comunicación, un solo plazo y registro automático de la causa."
   },
   {
-    n: "A05", fase: "P3", act: "Decidir la aprobación del proceso por matriz de competencias",
+    n: "C1", fase: "P3", act: "Sesionar el Comité de Contratación (solo ruta de excepción)",
+    resp: "Comité de Contratación",
+    sys: "Sesión virtual · Acta",
+    lane: "L9", colabora: [], ini: 6.0, fin: 7.5,
+    dur: 0.5, wait: 1.0, h: 2.0, paralelo: [], condicional: true,
+    reglas: ["R1", "R9"],
+    entrada: "Caso que supera el umbral o requiere excepción (decisión H2).",
+    salida: "Recomendación del Comité registrada en acta y en el expediente.",
+    control: "Quórum y recomendación motivada; solo se activa en la ruta de excepción, no en todos los contratos.",
+    aporta: "control",
+    nota: "Es la misma instancia que en el procedimiento vigente operaba como paso ordinario (actividades 17 a 19). Aquí solo se ejecuta cuando la decisión H2 la activa."
+  },
+  {
+    n: "A05", fase: "P3", lane: "L3", colabora: ["L3"], ini: 5.75, fin: 6.75, act: "Decidir la aprobación del proceso por matriz de competencias",
     resp: "Ordenador del gasto · Comité de Contratación solo por excepción",
     sys: "Módulo de aprobaciones",
     dur: 0.5, wait: 0.5, h: 0.5, paralelo: [],
@@ -86,7 +99,7 @@ OPS.tobe = [
     nota: "Reemplaza las actividades 17, 18 y 19 y las decisiones D5–D6. El Comité deja de ser paso ordinario."
   },
   {
-    n: "A06", fase: "P3", act: "Crear el proceso en SECOP II desde el expediente (carga automática)",
+    n: "A06", fase: "P3", lane: "L2", colabora: ["L2"], ini: 6.75, fin: 7.75, act: "Crear el proceso en SECOP II desde el expediente (carga automática)",
     resp: "Profesional del G.I.T. · validación del Coordinador",
     sys: "SECOP II",
     dur: 0.5, wait: 0.5, h: 1.0, paralelo: [],
@@ -98,7 +111,7 @@ OPS.tobe = [
     nota: "Sustituye la actividad 20. La digitación se reduce a validar el prellenado."
   },
   {
-    n: "A07", fase: "P4", act: "Suscribir el contrato y el acta de inicio en un solo acto",
+    n: "A07", fase: "P4", lane: "L3", colabora: ["L4", "L5"], ini: 7.75, fin: 9.25, act: "Suscribir el contrato y el acta de inicio en un solo acto",
     resp: "Ordenador del gasto y contratista; refrendo del supervisor",
     sys: "SECOP II · Firma electrónica",
     dur: 0.5, wait: 1.0, h: 1.5, paralelo: ["A08", "A09"], grupo: "g1",
@@ -110,7 +123,7 @@ OPS.tobe = [
     nota: "Fusiona las actividades 21 y 26. La suscripción se adelanta mientras se gestionan las garantías."
   },
   {
-    n: "A08", fase: "P4", act: "Verificar y aprobar las garantías en un solo acto",
+    n: "A08", fase: "P4", lane: "L4", colabora: ["L5"], ini: 7.75, fin: 9.25, act: "Verificar y aprobar las garantías en un solo acto",
     resp: "Coordinador del G.I.T. de Contratación",
     sys: "SECOP II · Consulta de garantías en línea",
     dur: 0.5, wait: 1.0, h: 1.0, paralelo: ["A07", "A09"], grupo: "g1",
@@ -122,7 +135,7 @@ OPS.tobe = [
     nota: "Sustituye las actividades 22 a 25. Un ciclo de subsanación como máximo, dentro del SECOP."
   },
   {
-    n: "A09", fase: "P4", act: "Completar los requisitos de ejecución en paralelo",
+    n: "A09", fase: "P4", lane: "L6", colabora: ["L5"], ini: 7.75, fin: 9.25, act: "Completar los requisitos de ejecución en paralelo",
     resp: "Supervisor del contrato · contratista · G.I.T. Administrativa y Financiera",
     sys: "SECOP II · ARL · SIGEP · SIIF",
     dur: 0.5, wait: 1.0, h: 1.5, paralelo: ["A07", "A08"], grupo: "g1",
@@ -134,7 +147,7 @@ OPS.tobe = [
     nota: "Sustituye las actividades 27, 28 y 29. Lo que la norma no exige en serie se ejecuta en simultáneo."
   },
   {
-    n: "A10", fase: "P4", act: "Habilitar la ejecución con acta de inicio electrónica",
+    n: "A10", fase: "P4", lane: "L6", colabora: ["L6"], ini: 9.25, fin: 9.75, act: "Habilitar la ejecución con acta de inicio electrónica",
     resp: "Supervisor del contrato",
     sys: "SECOP II",
     dur: 0.25, wait: 0.25, h: 0.5, paralelo: [],
@@ -146,7 +159,7 @@ OPS.tobe = [
     nota: "Concreta la habilitación de la ejecución que la actividad 26 verificaba de forma serial y que la actividad 27 registraba a mano."
   },
   {
-    n: "A11", fase: "P5", act: "Registrar el contrato y sincronizar SECOP, SIGEP y SGD",
+    n: "A11", fase: "P5", lane: "L8", colabora: ["L2"], ini: 9.75, fin: 10.5, act: "Registrar el contrato y sincronizar SECOP, SIGEP y SGD",
     resp: "Sistema · validación del G.I.T.",
     sys: "SECOP II · SIGEP · SGD",
     dur: 0.25, wait: 0.5, h: 0.5, paralelo: ["A12", "A13"], grupo: "g2",
@@ -158,7 +171,7 @@ OPS.tobe = [
     nota: "Sustituye la actividad 30 y el registro derivado de la 20. Deja de ser una tarea de digitación."
   },
   {
-    n: "A12", fase: "P5", act: "Indexar el expediente y cerrar el trámite",
+    n: "A12", fase: "P5", lane: "L7", colabora: [], ini: 9.75, fin: 10.25, act: "Indexar el expediente y cerrar el trámite",
     resp: "Colaborador de archivo · sistema de indexación",
     sys: "SGD",
     dur: 0.25, wait: 0.25, h: 0.5, paralelo: ["A11", "A13"], grupo: "g2",
@@ -170,7 +183,7 @@ OPS.tobe = [
     nota: "Reemplaza las actividades 31 y 32 y elimina la carpeta física como requisito de cierre."
   },
   {
-    n: "A13", fase: "P5", act: "Programar hitos y alertas de supervisión",
+    n: "A13", fase: "P5", lane: "L6", colabora: [], ini: 9.75, fin: 10.25, act: "Programar hitos y alertas de supervisión",
     resp: "Supervisor · sistema de alertas",
     sys: "SECOP II · Calendario de supervisión",
     dur: 0.25, wait: 0.25, h: 0.5, paralelo: ["A11", "A12"], grupo: "g2",
@@ -237,10 +250,10 @@ OPS.metricas = {
     actividades: 12,
     decisiones: 4,
     handoffs: 12,
-    dias: 11.5,
-    diasMin: 9,
+    dias: 10.5,
+    diasMin: 8,
     diasTrabajo: 6.25,
-    horas: 17,
+    horas: 19,
     devoluciones: 0.05,
     sistemas: 3,
     toquesExpediente: 1,
@@ -321,3 +334,51 @@ OPS.normativa = [
   { norma: "Ley 2195 de 2022", art: "Art. 53", uso: "Uso obligatorio del SECOP II para la gestión contractual." },
   { norma: "Manual de Contratación ANI · GCOP-P-010 v007", art: "—", uso: "Procedimiento interno objeto del rediseño." }
 ];
+
+
+/* ============================================================
+   FLUJOGRAMA · carriles (ejecutores) y bandas (fases)
+   ============================================================ */
+OPS.carriles = [
+  { id: "L1", nombre: "Área de origen", sub: "Vicepresidencia u oficina ANI", color: "#7A5C2E" },
+  { id: "L2", nombre: "G.I.T. Contratación", sub: "Profesional jurídico asignado", color: "#183349" },
+  { id: "L3", nombre: "Ordenación del gasto", sub: "Ordenador del gasto · Comité por excepción", color: "#A5662B" },
+  { id: "L4", nombre: "Coordinación del G.I.T.", sub: "Aprobación de garantías y refrendo", color: "#8A5A1E" },
+  { id: "L5", nombre: "Contratista", sub: "Participa como colaborador", color: "#4A6B58" },
+  { id: "L6", nombre: "Supervisión del contrato", sub: "Supervisor designado", color: "#3D6A4D" },
+  { id: "L7", nombre: "Archivo y gestión documental", sub: "Indexación y cierre del expediente", color: "#6A4E88" },
+  { id: "L8", nombre: "Sistema · plataformas", sub: "SECOP II · SIGEP · SGD", color: "#3A5B85" },
+  { id: "L9", nombre: "Comité de Contratación", sub: "Instancia colegiada de excepción", color: "#8A5A1E" }
+];
+
+OPS.flujoBandas = [
+  { id: "P1", rows: [ [ { n: "A01", lane: "L1" }, { n: "A02", lane: "L6" } ] ] },
+  { id: "P2", rows: [ [ { n: "A03", lane: "L2" } ], [ { n: "A04", lane: "L2" } ] ] },
+  { id: "P3", rows: [ [ { d: "H2", lane: "L2" }, { n: "A05", lane: "L3" } ], [ { n: "C1", lane: "L9" } ], [ { n: "A06", lane: "L2" } ] ] },
+  { id: "P4", rows: [ [ { d: "H3", lane: "L2" }, { n: "A07", lane: "L3" }, { n: "A09", lane: "L5" } ], [ { n: "A08", lane: "L3" } ], [ { n: "A10", lane: "L5" } ] ] },
+  { id: "P5", rows: [ [ { n: "A11", lane: "L6" }, { n: "A13", lane: "L5" } ], [ { n: "A12", lane: "L6" } ] ] }
+];
+
+/* Compuertas de decisión que se dibujan como rombo */
+OPS.decisionesDiagrama = {
+  H2: {
+    pregunta: "¿Requiere Comité?",
+    tipo: "Decisión",
+    ini: 5.75, fin: 6.75,
+    regla: "Se activa solo si el valor supera el umbral aprobado, si hay excepción a la unicidad de objeto o si el concepto trae salvedades.",
+    cuando: "Al cerrar el concepto integral (A03) y antes de decidir la aprobación (A05).",
+    si: "Entra en la ruta de excepción: sesiona el Comité (C1) y su recomendación pasa a A05.",
+    no: "Aprobación directa por matriz de competencias en A05, sin sesión."
+  },
+  H3: {
+    pregunta: "¿Exige garantías?",
+    tipo: "Decisión",
+    ini: 5.75, fin: 7.75,
+    regla: "En contratación directa las garantías no son obligatorias; la decisión y su motivo constan en el estudio previo (D.1082/2015, art. 2.2.1.2.1.4.5).",
+    cuando: "En el estudio previo, antes de publicar el proceso en SECOP (A06).",
+    si: "A08 se vuelve obligatoria y bloquea la ejecución hasta la aprobación (Ley 80/1993, art. 41).",
+    no: "Se deja constancia de no exigibilidad y se pasa directamente a A10."
+  }
+};
+
+OPS.cicloTotal = 10.5;
