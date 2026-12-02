@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_GCOP_P_010" targetNamespace="http://www.ani.gov.co/bpmn/gcop-p-010" exporter="flujo-OPS" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_ANI" name="ANI · GCOP-P-010 Contratación directa de prestación de servicios" processRef="Process_GCOP_P_010"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_GCOP_P_010" name="Procedimiento propuesto de contratación directa de prestación de servicios" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_1" name="Área de origen">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_DEV</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="G.I.T. Contratación">
+        <bpmn:flowNodeRef>Activity_A03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_H2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_H3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Plataformas">
+        <bpmn:flowNodeRef>Activity_A02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_H1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A11</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_4" name="Comité de Contratación">
+        <bpmn:flowNodeRef>Activity_C1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_5" name="Ordenación del gasto">
+        <bpmn:flowNodeRef>Activity_A05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A07</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_6" name="Coordinación del G.I.T.">
+        <bpmn:flowNodeRef>Activity_A08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Join_Garantias</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_7" name="Supervisión del contrato">
+        <bpmn:flowNodeRef>Activity_A09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_H4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A13</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_8" name="Archivo y gestión documental">
+        <bpmn:flowNodeRef>Activity_BLOQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_A12</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Solicitud de prestación de servicios">
+      <bpmn:outgoing>Flow_001</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="EndEvent_1" name="Contrato en ejecución con supervisión programada">
+    </bpmn:endEvent>
+    <bpmn:task id="Activity_A01" name="Radicar la solicitud estructurada · GCOP-F-039">
+    </bpmn:task>
+    <bpmn:task id="Activity_A02" name="Validar y crear el expediente único">
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_H1" name="¿Solicitud completa?" gatewayDirection="Diverging"/>
+    <bpmn:task id="Activity_DEV" name="Devolución única con reloj detenido · causa raíz registrada" completionQuantity="0">
+    </bpmn:task>
+    <bpmn:task id="Activity_A03" name="Concepto integral de legalidad">
+    </bpmn:task>
+    <bpmn:task id="Activity_A04" name="Subsanación única 3 días hábiles">
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_H2" name="¿Requiere Comité?" gatewayDirection="Diverging"/>
+    <bpmn:task id="Activity_C1" name="Sesión del Comité solo ruta de excepción">
+    </bpmn:task>
+    <bpmn:task id="Activity_A05" name="Decidir la aprobación por matriz de competencias">
+    </bpmn:task>
+    <bpmn:task id="Activity_A06" name="Crear el proceso en SECOP II">
+    </bpmn:task>
+    <bpmn:inclusiveGateway id="Gateway_H3" name="¿Exige garantías?" gatewayDirection="Diverging"/>
+    <bpmn:task id="Activity_A07" name="Suscribir contrato y acta de inicio">
+    </bpmn:task>
+    <bpmn:task id="Activity_A08" name="Aprobar las garantías si el estudio las exige">
+    </bpmn:task>
+    <bpmn:task id="Activity_A09" name="Completar requisitos de ejecución">
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_H4" name="¿Requisitos en verde?" gatewayDirection="Mixed"/>
+    <bpmn:task id="Activity_BLOQ" name="Bloqueo automático y alerta · se corrige y se reintenta en A09" >
+    </bpmn:task>
+    <bpmn:task id="Activity_A10" name="Habilitar la ejecución acta de inicio electrónica">
+    </bpmn:task>
+    <bpmn:task id="Activity_A11" name="Registrar y sincronizar SECOP II · SIGEP · SGD">
+    </bpmn:task>
+    <bpmn:task id="Activity_A13" name="Programar hitos y alertas de supervisión">
+    </bpmn:task>
+    <bpmn:task id="Activity_A12" name="Indexar y cerrar el trámite">
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Join_Garantias" name="Convergencia" gatewayDirection="Converging"/>
+    <bpmn:sequenceFlow id="Flow_001" sourceRef="StartEvent_1" targetRef="Activity_A01">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_002" sourceRef="Activity_A01" targetRef="Activity_A02">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_003" sourceRef="Activity_A02" targetRef="Gateway_H1">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_004" sourceRef="Gateway_H1" targetRef="Activity_DEV" name="No">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_005" sourceRef="Activity_DEV" targetRef="Activity_A01" name="Reingreso único">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_006" sourceRef="Gateway_H1" targetRef="Activity_A03" name="Sí">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_007" sourceRef="Activity_A03" targetRef="Activity_A04">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_008" sourceRef="Activity_A04" targetRef="Gateway_H2">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_009" sourceRef="Gateway_H2" targetRef="Activity_C1" name="Sí">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_010" sourceRef="Gateway_H2" targetRef="Activity_A05" name="No">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_011" sourceRef="Activity_C1" targetRef="Activity_A05">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_012" sourceRef="Activity_A05" targetRef="Activity_A06">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_013" sourceRef="Activity_A06" targetRef="Gateway_H3">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_014" sourceRef="Gateway_H3" targetRef="Activity_A09" name="Sí">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_015" sourceRef="Gateway_H3" targetRef="Activity_A07" name="Sí">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_016" sourceRef="Gateway_H3" targetRef="Activity_A08" name="Sí">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_017" sourceRef="Activity_A07" targetRef="Gateway_Join_Garantias">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_018" sourceRef="Activity_A08" targetRef="Gateway_Join_Garantias">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_019" sourceRef="Activity_A09" targetRef="Gateway_H4">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_020" sourceRef="Gateway_H4" targetRef="Activity_BLOQ" name="No">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_021" sourceRef="Activity_BLOQ" targetRef="Activity_A09">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_022" sourceRef="Gateway_H4" targetRef="Activity_A10" name="Sí">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_023" sourceRef="Activity_A10" targetRef="Activity_A11">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_024" sourceRef="Activity_A10" targetRef="Activity_A12">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_025" sourceRef="Activity_A10" targetRef="Activity_A13">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_026" sourceRef="Activity_A11" targetRef="EndEvent_1">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_027" sourceRef="Activity_A13" targetRef="EndEvent_1">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_028" sourceRef="Activity_A12" targetRef="EndEvent_1">
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_029" sourceRef="Gateway_Join_Garantias" targetRef="Gateway_H4">
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_ANI_di" bpmnElement="Participant_ANI" isHorizontal="true">
+        <dc:Bounds x="40" y="90" width="2550" height="976"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="70" y="90" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="70" y="212" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="70" y="334" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="70" y="456" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_5_di" bpmnElement="Lane_5" isHorizontal="true">
+        <dc:Bounds x="70" y="578" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_6_di" bpmnElement="Lane_6" isHorizontal="true">
+        <dc:Bounds x="70" y="700" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_7_di" bpmnElement="Lane_7" isHorizontal="true">
+        <dc:Bounds x="70" y="822" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_8_di" bpmnElement="Lane_8" isHorizontal="true">
+        <dc:Bounds x="70" y="944" width="2506" height="122"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="308" y="133" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A01_di" bpmnElement="Activity_A01">
+        <dc:Bounds x="415" y="97" width="126" height="108"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A02_di" bpmnElement="Activity_A02">
+        <dc:Bounds x="567" y="341" width="126" height="108"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_H1_di" bpmnElement="Gateway_H1" isMarkerVisible="true">
+        <dc:Bounds x="719" y="354" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_DEV_di" bpmnElement="Activity_DEV">
+        <dc:Bounds x="711" y="109" width="142" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A03_di" bpmnElement="Activity_A03">
+        <dc:Bounds x="871" y="213.5" width="126" height="119"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A04_di" bpmnElement="Activity_A04">
+        <dc:Bounds x="1023" y="226" width="126" height="94"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_H2_di" bpmnElement="Gateway_H2" isMarkerVisible="true">
+        <dc:Bounds x="1173" y="231" width="130" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_C1_di" bpmnElement="Activity_C1">
+        <dc:Bounds x="1327" y="475.5" width="126" height="83"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A05_di" bpmnElement="Activity_A05">
+        <dc:Bounds x="1175" y="591" width="126" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A06_di" bpmnElement="Activity_A06">
+        <dc:Bounds x="1479" y="219" width="126" height="108"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_H3_di" bpmnElement="Gateway_H3" isMarkerVisible="true">
+        <dc:Bounds x="1631" y="232" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A07_di" bpmnElement="Activity_A07">
+        <dc:Bounds x="1783" y="585" width="126" height="108"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A08_di" bpmnElement="Activity_A08">
+        <dc:Bounds x="1783" y="713" width="126" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A09_di" bpmnElement="Activity_A09">
+        <dc:Bounds x="1783" y="828" width="126" height="110"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_H4_di" bpmnElement="Gateway_H4" isMarkerVisible="true">
+        <dc:Bounds x="1935" y="842" width="126" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_BLOQ_di" bpmnElement="Activity_BLOQ">
+        <dc:Bounds x="1926" y="965" width="144" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A10_di" bpmnElement="Activity_A10">
+        <dc:Bounds x="2087" y="829" width="126" height="108"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A11_di" bpmnElement="Activity_A11">
+        <dc:Bounds x="2239" y="347" width="126" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A13_di" bpmnElement="Activity_A13">
+        <dc:Bounds x="2239" y="829" width="126" height="108"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_A12_di" bpmnElement="Activity_A12">
+        <dc:Bounds x="2239" y="957" width="126" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="2448" y="865" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Join_Garantias_di" bpmnElement="Gateway_Join_Garantias" isMarkerVisible="true">
+        <dc:Bounds x="1853" y="739" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_001_di" bpmnElement="Flow_001">
+        <di:waypoint x="393" y="151"/>
+        <di:waypoint x="415" y="151"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_002_di" bpmnElement="Flow_002">
+        <di:waypoint x="541" y="151"/>
+        <di:waypoint x="540" y="151"/>
+        <di:waypoint x="540" y="395"/>
+        <di:waypoint x="567" y="395"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_003_di" bpmnElement="Flow_003">
+        <di:waypoint x="693" y="395"/>
+        <di:waypoint x="719" y="395"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_004_di" bpmnElement="Flow_004">
+        <di:waypoint x="782" y="354"/>
+        <di:waypoint x="782" y="193"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_005_di" bpmnElement="Flow_005">
+        <di:waypoint x="711" y="107"/>
+        <di:waypoint x="480" y="107"/>
+        <di:waypoint x="480" y="106"/>
+        <di:waypoint x="478" y="106"/>
+        <di:waypoint x="478" y="97"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_006_di" bpmnElement="Flow_006">
+        <di:waypoint x="845" y="395"/>
+        <di:waypoint x="848" y="395"/>
+        <di:waypoint x="848" y="273"/>
+        <di:waypoint x="871" y="273"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_007_di" bpmnElement="Flow_007">
+        <di:waypoint x="997" y="273"/>
+        <di:waypoint x="1023" y="273"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_008_di" bpmnElement="Flow_008">
+        <di:waypoint x="1149" y="273"/>
+        <di:waypoint x="1173" y="273"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_009_di" bpmnElement="Flow_009">
+        <di:waypoint x="1303" y="273"/>
+        <di:waypoint x="1308" y="273"/>
+        <di:waypoint x="1308" y="517"/>
+        <di:waypoint x="1327" y="517"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_010_di" bpmnElement="Flow_010">
+        <di:waypoint x="1238" y="315"/>
+        <di:waypoint x="1238" y="591"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_011_di" bpmnElement="Flow_011">
+        <di:waypoint x="1390" y="559"/>
+        <di:waypoint x="1364" y="559"/>
+        <di:waypoint x="1364" y="547"/>
+        <di:waypoint x="1268" y="547"/>
+        <di:waypoint x="1268" y="591"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_012_di" bpmnElement="Flow_012">
+        <di:waypoint x="1301" y="639"/>
+        <di:waypoint x="1462" y="639"/>
+        <di:waypoint x="1462" y="273"/>
+        <di:waypoint x="1479" y="273"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_013_di" bpmnElement="Flow_013">
+        <di:waypoint x="1605" y="273"/>
+        <di:waypoint x="1631" y="273"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_014_di" bpmnElement="Flow_014">
+        <di:waypoint x="1694" y="314"/>
+        <di:waypoint x="1764" y="314"/>
+        <di:waypoint x="1764" y="883"/>
+        <di:waypoint x="1783" y="883"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_015_di" bpmnElement="Flow_015">
+        <di:waypoint x="1764" y="639"/>
+        <di:waypoint x="1782" y="639"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_016_di" bpmnElement="Flow_016">
+        <di:waypoint x="1764" y="761"/>
+        <di:waypoint x="1782" y="761"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_017_di" bpmnElement="Flow_017">
+        <di:waypoint x="1846" y="693"/>
+        <di:waypoint x="1846" y="759"/>
+        <di:waypoint x="1853" y="759"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_018_di" bpmnElement="Flow_018">
+        <di:waypoint x="1846" y="809"/>
+        <di:waypoint x="1846" y="759"/>
+        <di:waypoint x="1853" y="759"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_019_di" bpmnElement="Flow_019">
+        <di:waypoint x="1909" y="883"/>
+        <di:waypoint x="1935" y="883"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_020_di" bpmnElement="Flow_020">
+        <di:waypoint x="1998" y="924"/>
+        <di:waypoint x="1998" y="965"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_021_di" bpmnElement="Flow_021">
+        <di:waypoint x="1926" y="1005"/>
+        <di:waypoint x="1886" y="1005"/>
+        <di:waypoint x="1886" y="954"/>
+        <di:waypoint x="1866" y="954"/>
+        <di:waypoint x="1866" y="938"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_022_di" bpmnElement="Flow_022">
+        <di:waypoint x="2061" y="883"/>
+        <di:waypoint x="2087" y="883"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_023_di" bpmnElement="Flow_023">
+        <di:waypoint x="2213" y="883"/>
+        <di:waypoint x="2222" y="883"/>
+        <di:waypoint x="2222" y="395"/>
+        <di:waypoint x="2239" y="395"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_024_di" bpmnElement="Flow_024">
+        <di:waypoint x="2150" y="937"/>
+        <di:waypoint x="2194" y="937"/>
+        <di:waypoint x="2194" y="883"/>
+        <di:waypoint x="2194" y="1005"/>
+        <di:waypoint x="2239" y="1005"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_025_di" bpmnElement="Flow_025">
+        <di:waypoint x="2194" y="883"/>
+        <di:waypoint x="2238" y="883"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_026_di" bpmnElement="Flow_026">
+        <di:waypoint x="2365" y="395"/>
+        <di:waypoint x="2512" y="395"/>
+        <di:waypoint x="2512" y="838"/>
+        <di:waypoint x="2512" y="850"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_027_di" bpmnElement="Flow_027">
+        <di:waypoint x="2365" y="883"/>
+        <di:waypoint x="2366" y="883"/>
+        <di:waypoint x="2383" y="883"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_028_di" bpmnElement="Flow_028">
+        <di:waypoint x="2365" y="1005"/>
+        <di:waypoint x="2366" y="1005"/>
+        <di:waypoint x="2366" y="930"/>
+        <di:waypoint x="2488" y="930"/>
+        <di:waypoint x="2488" y="916"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_029_di" bpmnElement="Flow_029">
+        <di:waypoint x="1873" y="779"/>
+        <di:waypoint x="1873" y="883"/>
+        <di:waypoint x="1935" y="883"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
