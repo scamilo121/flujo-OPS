@@ -39,6 +39,7 @@ assets/data-core.js Marco del análisis, metodología y las 32 actividades del p
 assets/flowchart.js Render SVG del diagrama de flujo (lo usan la app y el generador)
 assets/flowchart-data.js Geometría, textos y saltos de línea del diagrama (medidos en Inter)
 assets/diagrama-flujo.png / .jpg / .svg Diagrama de flujo listo para descargar o imprimir (5 080 × 2 468 px)
+assets/GCOP-P-010-propuesta.bpmn Modelo BPMN 2.0 con carriles, compuertas y compuerta inclusiva; se importa en Bizagi Modeler
 assets/data-tobe.js Propuesta de 13 actividades, carriles y ventanas de tiempo del flujograma,
                     trazabilidad, cobertura normativa, riesgos y plan
 assets/app.js       Motor de la aplicación: navegación, filtros, diagramas, simulador y documento
