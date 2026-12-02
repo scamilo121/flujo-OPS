@@ -47,9 +47,9 @@
 
   const T = {
     acts: TOBE.filter((a) => !a.condicional).length,
-    work: sum(TOBE, "dur"),
-    wait: sum(TOBE, "wait"),
-    hours: sum(TOBE, "h"),
+    work: sum(TOBE.filter((a) => !a.condicional), "dur"),
+    wait: sum(TOBE.filter((a) => !a.condicional), "wait"),
+    hours: sum(TOBE.filter((a) => !a.condicional), "h"),
     dias: Math.round(cicloTobe * 100) / 100,
     sistemas: 3,
     personas: new Set(TOBE.map((x) => x.resp)).size,
@@ -600,16 +600,16 @@
     const footHtml = `<tr>
       <td colspan="6"><b>Total del procedimiento</b> · ruta crítica, no suma de actividades en paralelo</td>
       <td class="num"><b>${num(Math.max(...TOBE.map((a) => a.fin)), 1)}</b></td>
-      <td class="num"><b>${num(sum(TOBE, "h"), 1)}</b></td>
-      <td colspan="2" class="tiny muted">13 actividades fijas + 1 condicional · ${O.carriles.length} carriles · 5 fases</td>
+      <td class="num"><b>${num(sum(TOBE.filter((a) => !a.condicional), "h"), 1)}</b></td>
+      <td colspan="2" class="tiny muted">13 actividades fijas + 1 condicional (C1: +2,0 h) · ${O.carriles.length} carriles · 5 fases</td>
     </tr>`;
     $("#seqFoot").innerHTML = footHtml;
     if ($("#docSeqFoot"))
       $("#docSeqFoot").innerHTML = `<tr>
         <td colspan="6"><b>Total · ruta crítica</b></td>
         <td class="num"><b>${num(Math.max(...TOBE.map((a) => a.fin)), 1)}</b></td>
-        <td class="num"><b>${num(sum(TOBE, "h"), 1)}</b></td>
-        <td class="tiny muted">13 actividades + 1 condicional</td>
+        <td class="num"><b>${num(sum(TOBE.filter((a) => !a.condicional), "h"), 1)}</b></td>
+        <td class="tiny muted">Ruta normal · +2,0 h si se activa C1</td>
       </tr>`;
 
     /* Ruta crítica */

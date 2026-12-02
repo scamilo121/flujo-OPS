@@ -247,13 +247,13 @@ OPS.metricas = {
     contactoCorreo: 9
   },
   tobe: {
-    actividades: 12,
+    actividades: 13,
     decisiones: 4,
     handoffs: 12,
     dias: 10.5,
     diasMin: 8,
-    diasTrabajo: 6.25,
-    horas: 19,
+    diasTrabajo: 6.75,
+    horas: 17,
     devoluciones: 0.05,
     sistemas: 3,
     toquesExpediente: 1,
