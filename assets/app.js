@@ -373,23 +373,69 @@
     if (!host || !window.OPS_FLOWCHART || !(window.OPSUI || {}).renderFlowchart) return;
     const D = window.OPS_FLOWCHART;
     host.innerHTML = window.OPSUI.renderFlowchart(D, "screen");
+    bindFlowNodes(host);
     const docHost = $("#docFlow");
     if (docHost) docHost.innerHTML = window.OPSUI.renderFlowchart(D, "print");
     host.style.width = D.W + "px";
     applyFlowZoom();
   }
 
+  const FLOW_TO_ACT = {
+    A01: "A01", A02: "A02", A03: "A03", A04: "A04", A05: "A05", A06: "A06", A07: "A07",
+    A08: "A08", A09: "A09", A10: "A10", A11: "A11", A12: "A12", A13: "A13", C1: "C1"
+  };
+
+  function bindFlowNodes(host) {
+    const D = window.OPS_FLOWCHART;
+    const svg = host.querySelector("svg");
+    if (!svg || !D || typeof document.createElementNS !== "function" || typeof svg.appendChild !== "function") return;
+    try {
+      bindFlowNodesUnsafe(svg, D);
+    } catch (e) {
+      /* un DOM parcial no debe impedir que se pinte el diagrama */
+    }
+  }
+
+  function bindFlowNodesUnsafe(svg, D) {
+    // envuelve cada nodo en un grupo interactivo usando su caja
+    D.nodes.forEach((n) => {
+      if (!FLOW_TO_ACT[n.id]) return;
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "flow-hit");
+      g.setAttribute("data-act", FLOW_TO_ACT[n.id]);
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      const title = n.titleLines.join(" ");
+      g.setAttribute("aria-label", `Ver la ficha de ${n.id}: ${title}`);
+      const hit = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      hit.setAttribute("x", n.x - 2);
+      hit.setAttribute("y", n.y - 2);
+      hit.setAttribute("width", n.w + 4);
+      hit.setAttribute("height", n.h + 4);
+      hit.setAttribute("rx", "10");
+      hit.setAttribute("fill", "transparent");
+      g.appendChild(hit);
+      svg.appendChild(g);
+      g.addEventListener("click", () => openTo(FLOW_TO_ACT[n.id]));
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openTo(FLOW_TO_ACT[n.id]);
+        }
+      });
+      g.addEventListener("mouseenter", () => hit.setAttribute("fill", "rgba(24,51,73,.06)"));
+      g.addEventListener("mouseleave", () => hit.setAttribute("fill", "transparent"));
+    });
+  }
+
   function applyFlowZoom() {
     const host = $("#flowChart");
     if (!host) return;
-    host.style.transform = `scale(${flowZoom})`;
-    host.style.transformOrigin = "0 0";
+    // zoom afecta la maquetación, así el desplazamiento y el ajuste funcionan dentro del marco
+    host.style.zoom = flowZoom;
     const D = window.OPS_FLOWCHART;
-    const frame = $("#flowScroll");
-    if (frame && D) {
-      frame.style.height = Math.min(D.H * flowZoom, 720) + "px";
-      frame.style.setProperty("--w", D.W * flowZoom + "px");
-    }
+    const box = $("#flowScroll");
+    if (box && D) box.style.height = Math.max(320, Math.min(D.H * flowZoom + 28, 760)) + "px";
     const lbl = $("#flowZoomLabel");
     if (lbl) lbl.textContent = Math.round(flowZoom * 100) + " %";
   }

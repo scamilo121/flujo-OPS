@@ -706,3 +706,13 @@ table.seq tfoot td{padding:12px 14px; background:var(--paper-3); border-top:1px 
   .doc-flow{border-color:#bbb; break-inside:avoid; page-break-inside:avoid}
   .doc-flow svg{width:100%; height:auto}
 }
+
+@media print{
+  #flowChart{zoom:1 !important; width:100% !important}
+}
+
+/* interactividad del diagrama de flujo */
+#flowChart .flow-hit{cursor:pointer; outline:none}
+#flowChart .flow-hit rect{transition:fill .15s}
+#flowChart .flow-hit:focus-visible rect{fill:rgba(165,102,43,.14) !important; stroke:#A5662B; stroke-width:2}
+#flowChart svg{display:block}
