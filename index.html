@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es" itemscope itemtype="https://schema.org/DigitalDocument">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rediseño del procedimiento de contratación directa de prestación de servicios · ANI</title>
+<meta name="description" content="Análisis de procesos y propuesta de secuencia optimizada para el procedimiento GCOP-P-010 (v007) de la Agencia Nacional de Infraestructura: simplificación de 32 a 13 actividades, eliminación de reprocesos y reducción del tiempo de operación." />
+<meta name="theme-color" content="#183349" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23183349'/%3E%3Ccircle cx='25' cy='8' r='6' fill='%23C4884A'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='14' fill='%23fff' text-anchor='middle'%3EGO%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#resumen" onclick="OPSUI.go('resumen');return false;">
+      <span class="brand-mark">GO</span>
+      <span class="brand-text">
+        <b>Gestión Contractual</b>
+        <span>Rediseño de proceso · ANI</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <button data-view="resumen" class="active">Resumen</button>
+      <button data-view="diagnostico">Diagnóstico</button>
+      <button data-view="flujo">Flujo</button>
+      <button data-view="propuesta">Propuesta</button>
+      <button data-view="simulador">Simulador</button>
+      <button data-view="implementacion">Implementación</button>
+      <button data-view="documento">Documento</button>
+    </nav>
+    <div class="top-actions">
+      <button class="btn ghost" id="printBtn" title="Imprimir o guardar como PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+        PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ RESUMEN ============================ -->
+<section class="view active" id="view-resumen">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Análisis y rediseño de procesos · Sector público colombiano</p>
+          <h1>De <em>32</em> actividades<br />a <em>13</em>.<br />El mismo rigor, menos tiempo.</h1>
+          <p class="lead">
+            Análisis, simplificación y rediseño del procedimiento interno de la Agencia Nacional de
+            Infraestructura para el trámite de los contratos de prestación de servicios profesionales y de
+            apoyo a la gestión. La propuesta elimina reprocesos, cuellos de botella y duplicidades, y define
+            una secuencia óptima que conserva todos los controles legales y reduce el tiempo de operación.
+          </p>
+          <div class="hero-meta" id="heroChips"></div>
+          <div style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap">
+            <button class="btn primary" data-go="flujo">Ver el flujo propuesto →</button>
+            <button class="btn" data-go="diagnostico">Leer el diagnóstico</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Indicadores del rediseño</span>
+              <span class="chip"><b>v007</b> → v008 propuesta</span>
+            </div>
+            <div class="kpi-grid" id="heroKpis"></div>
+            <div class="panel-foot">
+              Tiempos en días hábiles. Las cifras de horas-hombre corresponden al trabajo interno de la
+              entidad por contrato, sin contar el tiempo del contratista ni el de terceros.
+            </div>
+          </div>
+          <div class="note" style="margin-top:18px">
+            <b>Idea central.</b> El ahorro no está en hacer menos control, sino en dejar de repetir el mismo
+            control. Un validador de completitud, un concepto integral y un expediente único sustituyen
+            siete correos, dos revisiones de hoja de vida, tres toques del expediente y una sesión de
+            Comité por cada contrato.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Marco del análisis</p>
+          <h2>El procedimiento que se analizó</h2>
+          <p>
+            Se toma como objeto el procedimiento GCOP-P-010 vigente y su objetivo formal. El análisis no
+            cambia el propósito del trámite: lo hace ejecutable con menos pasos y con la misma garantía jurídica.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid g3">
+        <div class="card">
+          <div class="card-num">Objetivo formal</div>
+          <p style="font-family:var(--serif);font-size:18px;line-height:1.4;margin:0">
+            «Definir y establecer el procedimiento interno de la Agencia Nacional de Infraestructura para
+            el trámite de los contratos de prestación de servicios profesionales y de apoyo a la gestión.»
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-num">Alcance vigente</div>
+          <p class="small" style="color:var(--ink-2)">Inicia con la verificación de que la necesidad está incluida en el Plan Anual de Adquisiciones y finaliza con la solicitud de creación del expediente electrónico y la entrega de la carpeta física al archivo del G.I.T. de Contratación.</p>
+          <div class="note" style="margin-top:12px;padding:11px 13px;font-size:12px">
+            <b>Observación:</b> el trámite termina con el archivo, justo antes de que empiece la ejecución.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num">Alcance propuesto</div>
+          <p class="small" style="color:var(--ink-2)">Inicia con la validación de la necesidad y la disponibilidad presupuestal y finaliza con el acta de inicio suscrita, el contrato registrado y el expediente indexado, con alertas de supervisión programadas.</p>
+          <div class="note green" style="margin-top:12px;padding:11px 13px;font-size:12px">
+            Cierra el ciclo: incluye el inicio real de la ejecución y el seguimiento mínimo obligatorio.
+          </div>
+        </div>
+      </div>
+
+      <hr class="hr" />
+
+      <div class="section-head" style="margin-bottom:18px">
+        <div>
+          <p class="eyebrow">Hallazgos</p>
+          <h2>Dónde se pierde el tiempo</h2>
+        </div>
+        <button class="btn" data-go="diagnostico">Ver los 8 hallazgos →</button>
+      </div>
+      <div class="grid g4" id="resumenProblemas"></div>
+
+      <hr class="hr" />
+
+      <div class="two-col">
+        <div>
+          <p class="eyebrow">Cambio de paradigma</p>
+          <h2 style="margin-bottom:16px">Cinco reglas de diseño</h2>
+          <p style="color:var(--ink-2);margin-bottom:22px">
+            El rediseño no es un recorte lineal. Cada regla ataca una causa estructural del reproceso y se
+            aplica sobre normas concretas, no sobre supuestos.
+          </p>
+          <div class="rule-list" id="resumenReglas"></div>
+        </div>
+        <div>
+          <div class="aside" style="position:sticky;top:90px">
+            <p class="eyebrow" style="margin-bottom:14px">Comparación general</p>
+            <table style="font-size:13px">
+              <thead><tr><th>Variable</th><th class="num">Hoy</th><th class="num">Propuesta</th></tr></thead>
+              <tbody id="resumenComp"></tbody>
+            </table>
+            <div class="panel-foot" style="border:0;padding-left:0;padding-right:0">
+              La comparación completa, actividad por actividad y con las métricas de cada indicador, está en las secciones Propuesta y Documento.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:var(--paper-3);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="quote">
+        «Un trámite que se sostiene en correos, memorandos y revisiones sucesivas del mismo documento no
+        es más riguroso: es más lento. El rigor se demuestra con un control bien diseñado, no con tres
+        controles iguales.»
+      </div>
+      <div class="grid g4">
+        <div class="card flat" style="background:transparent;border-style:dashed">
+          <div class="card-num">Principio</div>
+          <b class="small">Planeación</b>
+          <p class="tiny muted" style="margin:4px 0 0">Ley 80 de 1993, art. 25 y Ley 1474 de 2011, art. 74: la necesidad se define antes de contratar y queda en el PAA.</p>
+        </div>
+        <div class="card flat" style="background:transparent;border-style:dashed">
+          <div class="card-num">Principio</div>
+          <b class="small">Selección objetiva</b>
+          <p class="tiny muted" style="margin:4px 0 0">Ley 1150 de 2007, art. 5: la idoneidad se verifica con criterios verificables, no con más firmas.</p>
+        </div>
+        <div class="card flat" style="background:transparent;border-style:dashed">
+          <div class="card-num">Principio</div>
+          <b class="small">Publicidad</b>
+          <p class="tiny muted" style="margin:4px 0 0">Ley 1712 de 2014 y Decreto 1082 de 2015, art. 2.2.1.1.1.7.1: publicación en SECOP dentro de los tres días siguientes.</p>
+        </div>
+        <div class="card flat" style="background:transparent;border-style:dashed">
+          <div class="card-num">Principio</div>
+          <b class="small">Eficiencia administrativa</b>
+          <p class="tiny muted" style="margin:4px 0 0">Constitución, art. 209: la actuación se mide por resultados, no por trámites. Un paso sin valor agregado es un costo público.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DIAGNÓSTICO ============================ -->
+<section class="view" id="view-diagnostico">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Fase 1 · Diagnóstico</p>
+        <h2>Radiografía del procedimiento vigente</h2>
+        <p>
+          Las 32 actividades del GCOP-P-010 se clasificaron por tipo de desperdicio. Una actividad puede
+          acumular más de una etiqueta porque un mismo paso puede ser, a la vez, duplicado y motivo de espera.
+        </p>
+      </div>
+    </div>
+
+    <div class="metodo" id="metodo"></div>
+
+    <div class="grid g4" style="margin-bottom:26px">
+      <div class="card flat">
+        <div class="card-num">Actividades</div>
+        <div class="kpi-num" style="font-size:40px">32</div>
+        <p class="tiny muted" style="margin:6px 0 0">+ 6 decisiones. Solo dos actividades sin desperdicio.</p>
+      </div>
+      <div class="card flat">
+        <div class="card-num">Tiempo de ciclo</div>
+        <div class="kpi-num" style="font-size:40px">49,5</div>
+        <p class="tiny muted" style="margin:6px 0 0">días hábiles: 27,5 de trabajo + 22 de espera entre áreas.</p>
+      </div>
+      <div class="card flat">
+        <div class="card-num">Entregas entre responsables</div>
+        <div class="kpi-num" style="font-size:40px">26</div>
+        <p class="tiny muted" style="margin:6px 0 0">Cada entrega es una oportunidad de demora y de pérdida de información.</p>
+      </div>
+      <div class="card flat">
+        <div class="card-num">Carga interna</div>
+        <div class="kpi-num" style="font-size:40px">42,5</div>
+        <p class="tiny muted" style="margin:6px 0 0">horas-hombre por contrato, sin contar al contratista.</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="align-items:start">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px">
+          <h3 style="font-family:var(--serif)">Tipo de desperdicio por actividad</h3>
+          <span class="tiny muted" id="diagCount"></span>
+        </div>
+        <div class="filters" id="diagChips"></div>
+        <div class="act-table" id="actividades"></div>
+        <div class="note" style="margin-top:14px">
+          <b>Cómo leer las etiquetas.</b> «Reproceso» indica que la actividad repite algo ya hecho;
+          «duplicidad», que existe otra actividad con el mismo efecto; «cuello de botella», que concentra la
+          espera; «control» señala un control formal que puede integrarse; «espera» mide el traspaso entre
+          áreas o terceros; «riesgo de control» indica un vacío que el procedimiento no cubre.
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <b style="font-size:13px">Mapa de actividades</b>
+            <span class="tiny muted">gris = reproceso o duplicidad</span>
+          </div>
+          <div class="dots" id="dotAsis"></div>
+          <div class="legend">
+            <span><i style="background:#D8CFBE"></i>Reproceso / duplicidad</span>
+            <span><i style="background:#183349"></i>Actividad con valor o control único</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fase</th><th class="num">Act.</th><th class="num">Trabajo</th><th class="num">Espera</th><th class="num">Total</th><th class="num">h-hombre</th><th class="num">Cuellos</th></tr></thead>
+            <tbody id="fasesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr" />
+
+    <div class="two-col" style="align-items:start">
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:14px">Tiempo por fase del procedimiento</h3>
+        <div class="bars" id="fasesBars"></div>
+        <p class="tiny muted" style="margin-top:10px">
+          F1 Habilitación SIGEP · F2 Radicación y revisión · F3 Comité y expediente · F4 SECOP y garantías · F5 Inicio y archivo.
+          La fase 2 concentra la mayor espera: es donde el trámite se detiene.
+        </p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:14px">Los cinco cuellos de botella</h3>
+        <div class="bars" id="cuellosBars"></div>
+        <p class="tiny muted" style="margin-top:10px">
+          Días de espera atribuibles a cada cuello dentro de un contrato promedio. En conjunto explican 21,5
+          de los 22 días de espera del procedimiento.
+        </p>
+      </div>
+    </div>
+
+    <hr class="hr" />
+
+    <div class="section-head" style="margin-bottom:20px">
+      <div>
+        <p class="eyebrow">Análisis de causa</p>
+        <h2>Los ocho hallazgos que sostienen el rediseño</h2>
+        <p>Cada hallazgo tiene un responsable, un impacto medido y una solución verificable dentro de la nueva secuencia.</p>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div id="hallazgos"></div>
+      <div>
+        <div class="table-wrap" style="margin-bottom:16px">
+          <table>
+            <thead><tr><th>Documento</th><th class="num">Acts.</th><th class="num">Toques</th><th>Acción</th></tr></thead>
+            <tbody id="toquesTable"></tbody>
+          </table>
+        </div>
+        <div class="note blue">
+          <b>El patrón.</b> El procedimiento trata cada verificación como un acto independiente. La misma
+          garantía se carga, se revisa, se ajusta, se aprueba y se vuelve a archivar en cinco actividades
+          distintas. La solución no es eliminar la verificación, sino realizarla una vez y dejar el registro
+          en el expediente único.
+        </div>
+        <div class="table-wrap" style="margin-top:16px">
+          <table>
+            <thead><tr><th>Punto crítico</th><th>Naturaleza</th><th class="num">Días</th><th>Acción propuesta</th></tr></thead>
+            <tbody id="cuellosTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FLUJO ============================ -->
+<section class="view" id="view-flujo">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Fase 2 · Modelado</p>
+        <h2>El flujo, lado a lado</h2>
+        <p>
+          Cambie entre el procedimiento vigente y la secuencia propuesta. Cada tarjeta abre el detalle de la
+          actividad: responsable, sistema, tiempo, controles y base normativa.
+        </p>
+      </div>
+      <div class="flow-switch" role="tablist">
+        <button id="flowAsisSwitch" role="tab">Hoy · 32 actividades</button>
+        <button id="flowTobeSwitch" class="active" role="tab">Propuesta · 13 actividades</button>
+      </div>
+    </div>
+
+    <div class="note" style="margin-bottom:20px" id="flowLegend"></div>
+
+    <div class="flow" id="flowTobe"></div>
+    <div class="flow" id="flowAsis"></div>
+
+    <div class="grid g4" style="margin-top:34px">
+      <div class="card">
+        <div class="card-num">Antes</div>
+        <div class="compare-bar" style="margin:14px 0 10px">
+          <div class="cbar old" style="width:100%">32 act. · 49,5 d</div>
+        </div>
+        <p class="tiny muted" style="margin:0">Cinco fases, seis decisiones y veintiséis traspasos entre responsables.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Después</div>
+        <div class="compare-bar" style="margin:14px 0 10px">
+          <div class="cbar new" style="width:24%">13 act. · 11,5 d</div>
+        </div>
+        <p class="tiny muted" style="margin:0">Cinco fases, cuatro decisiones, doce traspasos y ejecución paralela donde la norma lo permite.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Impacto esperado</div>
+        <div style="display:flex;gap:18px;margin:12px 0 10px">
+          <div><b style="font-family:var(--serif);font-size:26px;display:block;line-height:1">−77 %</b><span class="tiny muted">días de ciclo</span></div>
+          <div><b style="font-family:var(--serif);font-size:26px;display:block;line-height:1">−60 %</b><span class="tiny muted">carga interna</span></div>
+        </div>
+        <p class="tiny muted" style="margin:0">49,5 → 11,5 días hábiles · 42,5 → 17 h-hombre por contrato.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Lo que no cambia</div>
+        <p class="tiny" style="color:var(--ink-2);margin:0">
+          La modalidad de contratación directa, la exigencia de estudios previos, la publicación en SECOP,
+          la verificación de idoneidad, la aprobación de garantías cuando se exigen y los requisitos de
+          ejecución del artículo 41 de la Ley 80 de 1993.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROPUESTA ============================ -->
+<section class="view" id="view-propuesta">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Fase 3 · Rediseño</p>
+        <h2>La secuencia propuesta, en detalle</h2>
+        <p>
+          Trece actividades, cuatro decisiones y un principio rector: cada requisito legal se cumple una sola
+          vez, en el lugar del flujo donde produce efecto.
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col" style="align-items:start;margin-bottom:30px">
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:12px">Reglas duras: lo que no se puede tocar</h3>
+        <p class="small" style="color:var(--ink-2);margin-bottom:16px">
+          El rediseño parte de los límites normativos. Ninguna actividad obligatoria se elimina; las que
+          desaparecen son las que no tienen base legal o repiten una verificación ya cubierta.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:40px">#</th><th style="width:120px">Materia</th><th>Regla y norma</th></tr></thead>
+            <tbody id="reglasDuras"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="aside" style="position:sticky;top:90px">
+          <p class="eyebrow" style="margin-bottom:12px">Decisión · nuevo esquema</p>
+          <div class="grid" style="gap:10px" id="decisionesTobe"></div>
+          <div class="note green" style="margin-top:16px">
+            <b>Regla de oro.</b> Una decisión solo existe si su resultado cambia lo que ocurre después. Si
+            todas las solicitudes aprueban, la decisión es un trámite, no un control.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);margin-bottom:8px">Trazabilidad actividad a actividad</h3>
+    <p class="small" style="color:var(--ink-2);max-width:80ch;margin-bottom:16px">
+      Cada actividad del procedimiento vigente tiene un destino explícito. Ninguna se elimina sin justificación
+      escrita ni sustitución identificada.
+    </p>
+    <div class="table-wrap" style="margin-bottom:34px">
+      <table>
+        <thead><tr><th>Actividades vigentes</th><th>Pasa a</th><th>Acción</th><th>Razón del cambio</th></tr></thead>
+        <tbody id="mapping"></tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="align-items:start;margin-bottom:30px">
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:12px">Cobertura normativa de la propuesta</h3>
+        <p class="small" style="color:var(--ink-2);margin-bottom:16px">
+          La prueba de que la simplificación no reduce el cumplimiento: cada requisito vigente tiene una
+          actividad responsable y un mecanismo de verificación.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Requisito legal y norma</th><th>Actividad</th><th>Cómo se verifica</th></tr></thead>
+            <tbody id="cobertura"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:12px">Palancas de ahorro</h3>
+        <p class="small" style="color:var(--ink-2);margin-bottom:16px">
+          Contribución estimada de cada palanca a la reducción de 38 días hábiles de ciclo.
+        </p>
+        <div class="card">
+          <div class="bars" id="palancas"></div>
+          <div class="legend">
+            <span><i style="background:#3D6A4D"></i>Días hábiles liberados por contrato</span>
+          </div>
+        </div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card flat" style="padding:16px">
+            <div class="card-num">Actividades</div>
+            <b style="font-family:var(--serif);font-size:26px">−59,4 %</b>
+            <p class="tiny muted" style="margin:2px 0 0">32 → 13</p>
+          </div>
+          <div class="card flat" style="padding:16px">
+            <div class="card-num">Ciclo</div>
+            <b style="font-family:var(--serif);font-size:26px">−76,8 %</b>
+            <p class="tiny muted" style="margin:2px 0 0">49,5 → 11,5 días</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--serif);margin-bottom:8px">Subprocesos que el procedimiento debe seguir cubriendo</h3>
+    <p class="small" style="color:var(--ink-2);max-width:80ch;margin-bottom:16px">
+      El rediseño de la ruta principal no puede dejar por fuera las situaciones que ocurren durante la
+      ejecución. Estas rutas se simplifican con los mismos principios y se mantienen documentadas.
+    </p>
+    <div class="grid g4" id="rutas"></div>
+  </div>
+</section>
+
+<!-- ============================ SIMULADOR ============================ -->
+<section class="view" id="view-simulador">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Fase 4 · Cuantificación</p>
+        <h2>Simulador de impacto</h2>
+        <p>
+          Mueva las variables para ver cómo cambia el ciclo del trámite. Las estimaciones son de orden de
+          magnitud y sirven para dimensionar la decisión, no para fijar metas contractuales.
+        </p>
+      </div>
+      <button class="btn" id="simReset">Restablecer escenario base</button>
+    </div>
+
+    <div class="sim">
+      <div class="card">
+        <div class="panel-title" style="margin-bottom:18px">Variables del escenario</div>
+        <div id="simControls"></div>
+        <div class="note" style="margin-top:18px">
+          <b>Supuestos.</b> Ciclo vigente de 49,5 días hábiles con 65 % de solicitudes completas y ciclo
+          propuesto de 11,5 días. En el escenario base, el 15 % de los casos pasa al Comité por excepción.
+          El costo día-paso se estima en $520.000 y la hora-hombre en $38.000, como referencias de
+          planeación. Ajuste las variables con los datos reales de la entidad.
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="sim-out">
+          <span class="muted tiny" id="simBigLabel" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700"></span>
+          <div class="sim-big" id="simBig">—</div>
+          <div id="simRows"></div>
+          <div class="sim-verdict" id="simVerdict"></div>
+        </div>
+        <div class="card">
+          <div class="panel-title" style="margin-bottom:14px">Ciclo comparado</div>
+          <div id="simBars"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card">
+        <div class="card-num">Qué mide</div>
+        <p class="small" style="color:var(--ink-2);margin:0">
+          El ciclo por contrato y la carga anual liberada. El ahorro se concentra en días de espera entre
+          áreas, no en horas de análisis jurídico, que se mantienen.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-num">Qué no mide</div>
+        <p class="small" style="color:var(--ink-2);margin:0">
+          El tiempo del contratista, el de la aseguradora ni el de la plataforma SECOP. Tampoco contabiliza
+          el beneficio reputacional ni el menor riesgo disciplinario.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-num">Cómo usarlo</div>
+        <p class="small" style="color:var(--ink-2);margin:0">
+          Ajuste el volumen anual y la tasa de completitud con datos del último año. El escenario sirve para
+          priorizar el piloto y para fijar la meta del indicador de ciclo.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ IMPLEMENTACIÓN ============================ -->
+<section class="view" id="view-implementacion">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Fase 5 · Implementación</p>
+        <h2>Del documento a la operación</h2>
+        <p>
+          Un rediseño sin plan de adopción se queda en diagnóstico. Esta es la ruta mínima para llevarlo a
+          una nueva versión del procedimiento, con entregables y responsables.
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col" style="align-items:start">
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:14px">Plan de adopción en 24 semanas</h3>
+        <div class="timeline" id="plan"></div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:14px">Indicadores de seguimiento</h3>
+        <div class="table-wrap" style="margin-bottom:22px">
+          <table>
+            <thead><tr><th>Indicador</th><th class="num">Meta</th><th>Fuente</th><th>Frecuencia</th></tr></thead>
+            <tbody id="indicadores"></tbody>
+          </table>
+        </div>
+        <h3 style="font-family:var(--serif);margin:22px 0 12px">Riesgos de implementación</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Riesgo</th><th>Prob.</th><th>Imp.</th><th>Mitigación</th></tr></thead>
+            <tbody id="riesgos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr" />
+
+    <h3 style="font-family:var(--serif);margin-bottom:8px">Normativa aplicada</h3>
+    <p class="small" style="color:var(--ink-2);max-width:80ch;margin-bottom:16px">
+      Cada afirmación del análisis se contrastó con estas disposiciones. Se cita la norma vigente y el uso
+      concreto que se le dio en el rediseño.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Norma</th><th>Artículos</th><th>Uso en el análisis</th></tr></thead>
+        <tbody id="normativa"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DOCUMENTO ============================ -->
+<section class="view" id="view-documento">
+  <div class="wrap section" style="padding-top:38px">
+    <div class="doc-page">
+      <div class="doc-header">
+        <div>
+          <div class="tiny" style="letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:800">Agencia Nacional de Infraestructura</div>
+          <h2 style="margin:8px 0 4px;font-size:26px">Rediseño del procedimiento GCOP-P-010</h2>
+          <div class="small" style="color:var(--ink-2)">Contratación directa de prestación de servicios profesionales y de apoyo a la gestión</div>
+        </div>
+        <div class="doc-meta">
+          Documento de trabajo · propuesta 1.0<br />
+          Fecha: <span id="docDate"></span><br />
+          Base: GCOP-P-010 v007 (13/06/2024)<br />
+          Elaborado por: análisis de procesos
+        </div>
+      </div>
+
+      <h2>1. Resumen ejecutivo</h2>
+      <div id="docResumen"></div>
+
+      <h2>2. Diagnóstico</h2>
+      <p>
+        El procedimiento vigente se descompuso en cinco fases. La fase de radicación y revisión concentra
+        la mayor espera; la fase de habilitación en SIGEP no aporta valor al resultado contractual y la fase
+        de inicio y archivo se ejecuta tres veces sobre el mismo expediente.
+      </p>
+      <h3>2.1 Hallazgos</h3>
+      <div id="docHallazgos"></div>
+      <h3>2.2 Métricas comparadas</h3>
+      <div class="table-wrap avoid">
+        <table>
+          <thead><tr><th>Indicador</th><th class="num">Hoy</th><th class="num">Propuesta</th><th class="num">Variación</th></tr></thead>
+          <tbody id="docMetricas"></tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        Días hábiles sin contar el tiempo del contratista. Horas-hombre internas por contrato. Las cifras del
+        escenario actual son estimaciones de ingeniería de procesos derivadas de la descripción de cada
+        actividad del GCOP-P-010 v007 y deben validarse con los registros del último año.
+      </p>
+
+      <h2>3. Secuencia propuesta</h2>
+      <p>
+        La propuesta se organiza en cinco fases y trece actividades. Cada una tiene entrada, salida, control y
+        responsable definidos. Las actividades que la norma no obliga a ejecutar en serie se adelantan en paralelo.
+      </p>
+      <div id="docTobe"></div>
+
+      <h2>4. Cobertura normativa</h2>
+      <p>La siguiente matriz demuestra que ningún requisito legal queda sin responsable en la nueva secuencia.</p>
+      <div class="table-wrap avoid">
+        <table>
+          <thead><tr><th>Requisito</th><th>Norma</th><th class="num">Act.</th></tr></thead>
+          <tbody id="docCobertura"></tbody>
+        </table>
+      </div>
+
+      <h2>5. Riesgos de la implementación</h2>
+      <ul id="docRiesgos"></ul>
+
+      <h2>6. Plan de adopción</h2>
+      <ul id="docPlan"></ul>
+
+      <h2>7. Marco normativo</h2>
+      <ol style="padding-left:20px" id="docNormas"></ol>
+
+      <h2>8. Recomendaciones</h2>
+      <ol style="padding-left:20px">
+        <li>Adoptar la secuencia de trece actividades mediante una nueva versión del GCOP-P-010, previo
+          concepto de la Oficina Jurídica y validación de la Oficina de Control Interno.</li>
+        <li>Parametrizar el validador de completitud y la matriz de delegación antes de la publicación de la
+          nueva versión; sin ellos, el rediseño no se sostiene en la operación.</li>
+        <li>Definir por resolución el umbral y las causales de paso al Comité de Contratación, con reporte
+          trimestral de los casos excepcionales.</li>
+        <li>Ejecutar el piloto con diez contratos reales y comparar el ciclo contra la línea base antes de
+          declarar la adopción definitiva.</li>
+        <li>Medir mensualmente el ciclo, la tasa de devoluciones y la oportunidad de publicación en SECOP;
+          publicar los resultados en el tablero de la entidad.</li>
+        <li>Revisar la exigibilidad de garantías en cada estudio previo: en contratación directa no son
+          obligatorias y su exigencia debe justificarse en el expediente.</li>
+        <li>Revisar anualmente la matriz de riesgos y la cobertura normativa con la Oficina de Control Interno.</li>
+      </ol>
+
+      <div class="sign-grid">
+        <div class="sign"><b>Elaboró</b>Análisis y rediseño de procesos<br />Fecha:</div>
+        <div class="sign"><b>Aprobó</b>Coordinación del G.I.T. de Contratación<br />Fecha:</div>
+      </div>
+      <p class="footnote">
+        Documento de trabajo para discusión interna. No sustituye el acto administrativo de adopción ni el
+        concepto jurídico correspondiente. Las citas normativas se verificaron a la fecha de elaboración; se
+        recomienda confirmar su vigencia antes de la aprobación definitiva.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rediseño del procedimiento GCOP-P-010 · Agencia Nacional de Infraestructura · Documento de trabajo</span>
+    <span>Análisis de procesos · Secuencia propuesta de 13 actividades · Diciembre de 2026</span>
+  </div>
+</footer>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Detalle de actividad">
+  <div class="drawer-head" id="drawerHead"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script src="assets/data-core.js"></script>
+<script src="assets/data-tobe.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  // Bloque comparativo del resumen
+  document.addEventListener("DOMContentLoaded", function () {
+    var rows = [
+      ["Actividades", "32", "12"],
+      ["Decisiones", "6", "4"],
+      ["Días hábiles de ciclo", "49,5", "10"],
+      ["Horas-hombre por contrato", "42,5", "16"],
+      ["Entregas entre responsables", "26", "11"],
+      ["Plataformas con digitación manual", "5", "3"],
+      ["Correos para gestionar el trámite", "9", "1"]
+    ];
+    document.getElementById("resumenComp").innerHTML = rows
+      .map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td><td class="num" style="color:#3D6A4D;font-weight:700">' + r[2] + "</td></tr>";
+      })
+      .join("");
+  });
+</script>
+</body>
+</html>
