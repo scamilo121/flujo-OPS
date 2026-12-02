@@ -366,6 +366,34 @@
   const laneOf = (id) => O.carriles.find((c) => c.id === id) || { nombre: id, color: "#666" };
   const faseOf = (id) => TOBE_PHASES.find((f) => f.id === id) || { nombre: id, color: "#666" };
 
+  let flowZoom = 1;
+
+  function renderFlowchart() {
+    const host = $("#flowChart");
+    if (!host || !window.OPS_FLOWCHART || !(window.OPSUI || {}).renderFlowchart) return;
+    const D = window.OPS_FLOWCHART;
+    host.innerHTML = window.OPSUI.renderFlowchart(D, "screen");
+    const docHost = $("#docFlow");
+    if (docHost) docHost.innerHTML = window.OPSUI.renderFlowchart(D, "print");
+    host.style.width = D.W + "px";
+    applyFlowZoom();
+  }
+
+  function applyFlowZoom() {
+    const host = $("#flowChart");
+    if (!host) return;
+    host.style.transform = `scale(${flowZoom})`;
+    host.style.transformOrigin = "0 0";
+    const D = window.OPS_FLOWCHART;
+    const frame = $("#flowScroll");
+    if (frame && D) {
+      frame.style.height = Math.min(D.H * flowZoom, 720) + "px";
+      frame.style.setProperty("--w", D.W * flowZoom + "px");
+    }
+    const lbl = $("#flowZoomLabel");
+    if (lbl) lbl.textContent = Math.round(flowZoom * 100) + " %";
+  }
+
   function renderFlujograma() {
     const total = Math.max(...TOBE.map((a) => a.fin));
     const N = Math.ceil(total);
@@ -1069,6 +1097,15 @@
         setTimeout(() => window.print(), 250);
       } else window.print();
     });
+    const zoomIn = $("#flowZoomIn"), zoomOut = $("#flowZoomOut"), fit = $("#flowFit");
+    if (zoomIn) zoomIn.addEventListener("click", () => { flowZoom = Math.min(2.4, flowZoom + 0.15); applyFlowZoom(); });
+    if (zoomOut) zoomOut.addEventListener("click", () => { flowZoom = Math.max(0.35, flowZoom - 0.15); applyFlowZoom(); });
+    if (fit) fit.addEventListener("click", () => {
+      const box = $("#flowScroll");
+      const D = window.OPS_FLOWCHART;
+      if (box && D) flowZoom = Math.max(0.3, Math.min(1, (box.clientWidth - 4) / D.W));
+      applyFlowZoom();
+    });
     $("#dgmGantt").addEventListener("click", () => {
       dgmMode = "gantt";
       renderFlujograma();
@@ -1097,11 +1134,12 @@
   /* ------------------------------------------------------------
      Arranque
      ------------------------------------------------------------ */
-  window.OPSUI = { go, openTo, closeDrawer };
+  window.OPSUI = Object.assign(window.OPSUI || {}, { go, openTo, closeDrawer, renderFlowchart: (window.OPSUI || {}).renderFlowchart });
   document.addEventListener("DOMContentLoaded", () => {
     renderResumen();
     renderDiagnostico();
     renderFlujograma();
+    renderFlowchart();
     renderAsisFlow();
     renderTobeFlow();
     renderFlow();

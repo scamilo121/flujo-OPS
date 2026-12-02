@@ -359,6 +359,33 @@
       <span><b>Compuerta:</b> decisión con dos salidas: curso normal o ruta de excepción.</span>
     </div>
 
+    <div class="dgm-flow">
+      <div class="section-head" style="margin:0 0 14px">
+        <div>
+          <p class="eyebrow">Diagrama de flujo</p>
+          <h3 style="font-family:var(--serif);font-size:22px">Flujo por ejecutor, con compuertas y desvíos</h3>
+          <p class="small" style="color:var(--ink-2);margin:6px 0 0;max-width:62ch">
+            Cada banda es un responsable y se lee de izquierda a derecha. Las flechas muestran la secuencia;
+            los rombos, las decisiones que cambian el curso; las líneas punteadas, las rutas alternativas y los retornos.
+          </p>
+        </div>
+        <div class="dgm-flow-actions">
+          <button class="btn ghost" id="flowZoomOut" title="Reducir" aria-label="Reducir">−</button>
+          <button class="btn ghost" id="flowZoomIn" title="Ampliar" aria-label="Ampliar">+</button>
+          <button class="btn" id="flowFit">Ajustar</button>
+          <span id="flowZoomLabel">100 %</span>
+          <a class="btn" href="assets/diagrama-flujo.svg" download="diagrama-flujo-GCOP-P-010.svg">SVG</a>
+          <a class="btn" href="assets/diagrama-flujo.png" download="diagrama-flujo-GCOP-P-010.png">PNG</a>
+        </div>
+      </div>
+      <div class="dgm-frame" id="flowFrame">
+        <div class="dgm-scroll" id="flowScroll">
+          <div id="flowChart"></div>
+        </div>
+      </div>
+      <p class="dgm-hint">Arrastre para desplazarse · use − / + para acercar · cada actividad conserva su código A01–A13 en la tabla de abajo.</p>
+    </div>
+
     <div class="grid g4" style="margin:26px 0">
       <div class="card flat">
         <div class="card-num">Ejecutores</div>
@@ -767,13 +794,16 @@
       </p>
       <div id="docTobe"></div>
 
-      <h2>4. Flujograma y tiempos por actividad</h2>
+      <h2>4. Diagrama de flujo y tiempos por actividad</h2>
       <p>
-        Cada barra corresponde al tramo de días hábiles en que la actividad se ejecuta y su longitud equivale
-        al tiempo estimado. La ruta crítica determina el ciclo total de 10,5 días hábiles.
+        El diagrama muestra el flujo por ejecutor: cada banda es un responsable, los rombos son las compuertas
+        de decisión y las líneas punteadas son las rutas alternativas o los retornos previstos. Debajo, la línea
+        de tiempo conserva la ventana de días hábiles de cada actividad y la ruta crítica de 10,5 días.
       </p>
-      <div class="doc-dgm" id="docGantt"></div>
-      <h3>4.1 Secuencia cronológica</h3>
+      <div class="doc-flow avoid" id="docFlow"></div>
+      <h3>4.1 Línea de tiempo por actividad</h3>
+      <div class="doc-dgm avoid" id="docGantt"></div>
+      <h3>4.2 Secuencia cronológica</h3>
       <div class="table-wrap avoid">
         <table class="seq">
           <thead>
@@ -855,6 +885,8 @@
 
 <script src="assets/data-core.js"></script>
 <script src="assets/data-tobe.js"></script>
+<script src="assets/flowchart-data.js"></script>
+<script src="assets/flowchart.js"></script>
 <script src="assets/app.js"></script>
 <script>
   // Bloque comparativo del resumen

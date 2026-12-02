@@ -23,7 +23,7 @@ python3 -m http.server 8000
 | --- | --- |
 | **Resumen** | Objetivo, alcance vigente y propuesto, indicadores del rediseño y cinco reglas de diseño |
 | **Diagnóstico** | Metodología, las 32 actividades clasificadas por desperdicio, tiempos por fase, cinco cuellos de botella y ocho hallazgos con impacto y solución |
-| **Flujograma** | Diagrama de carriles (ejecutor × fase × tiempo) con retícula de días hábiles, compuertas de decisión, ruta crítica, tabla de secuencia y dos vistas: ejecutor-tiempo y secuencia en zigzag |
+| **Flujograma** | Diagrama de flujo por ejecutor (símbolos, compuertas y desvíos) más la vista de carriles con retícula de días hábiles, ruta crítica y tabla de secuencia. El diagrama se descarga en SVG y PNG |
 | **Detalle** | Diagrama interactivo comparado: 32 actividades vigentes frente a 13 propuestas, con ficha de responsable, sistema, tiempo, control y norma |
 | **Propuesta** | Reglas duras, decisiones por excepción, trazabilidad AS-IS → TO-BE, matriz de cobertura normativa, palancas de ahorro y rutas especiales (modificación, suspensión, terminación, liquidación) |
 | **Simulador** | Variables de volumen, completitud, umbral del Comité, integración y supervisión, con cálculo del ciclo y del ahorro anual |
@@ -36,6 +36,9 @@ python3 -m http.server 8000
 index.html          Estructura y contenido editorial de las siete secciones
 assets/styles.css   Sistema visual (tipografía editorial, diseño responsive e impresión)
 assets/data-core.js Marco del análisis, metodología y las 32 actividades del procedimiento vigente
+assets/flowchart.js Render SVG del diagrama de flujo (lo usan la app y el generador)
+assets/flowchart-data.js Geometría, textos y saltos de línea del diagrama (medidos en Inter)
+assets/diagrama-flujo.svg / .png Diagrama de flujo listo para descargar o imprimir
 assets/data-tobe.js Propuesta de 13 actividades, carriles y ventanas de tiempo del flujograma,
                     trazabilidad, cobertura normativa, riesgos y plan
 assets/app.js       Motor de la aplicación: navegación, filtros, diagramas, simulador y documento
