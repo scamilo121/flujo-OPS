@@ -13,8 +13,8 @@
     { id: "P1", nombre: "Preparación", desc: "Radicación única y expediente", color: "#183349", cadena: ["A01", "A02"] },
     { id: "P2", nombre: "Análisis", desc: "Concepto integral", color: "#A5662B", cadena: ["A03", "A04"] },
     { id: "P3", nombre: "Decisión y perfeccionamiento", desc: "Aprobación, SECOP y contrato", color: "#3A5B85", cadena: ["A05", "A06"] },
-    { id: "P4", nombre: "Habilitación de ejecución", desc: "Suscripción, garantías y requisitos en paralelo", color: "#3D6A4D", cadena: [["A06", "A07", "A08"], "A09"] },
-    { id: "P5", nombre: "Cierre y supervisión", desc: "Archivo y alertas", color: "#6A4E88", cadena: [["A10", "A11", "A12"]] }
+    { id: "P4", nombre: "Habilitación de ejecución", desc: "Suscripción, garantías y requisitos en paralelo", color: "#3D6A4D", cadena: [["A07", "A08", "A09"], "A10"] },
+    { id: "P5", nombre: "Cierre y supervisión", desc: "Archivo y alertas", color: "#6A4E88", cadena: [["A11", "A12", "A13"]] }
   ];
 
   // Ciclo TO-BE = ruta crítica: suma de cadenas seriales y máximo de cada grupo paralelo
@@ -46,10 +46,10 @@
   A.decisiones = O.asisDecisiones.length;
 
   const T = {
-    acts: TOBE.length,
-    work: sum(TOBE, "dur"),
-    wait: sum(TOBE, "wait"),
-    hours: sum(TOBE, "h"),
+    acts: TOBE.filter((a) => !a.condicional).length,
+    work: sum(TOBE.filter((a) => !a.condicional), "dur"),
+    wait: sum(TOBE.filter((a) => !a.condicional), "wait"),
+    hours: sum(TOBE.filter((a) => !a.condicional), "h"),
     dias: Math.round(cicloTobe * 100) / 100,
     sistemas: 3,
     personas: new Set(TOBE.map((x) => x.resp)).size,
@@ -68,7 +68,7 @@
   /* ------------------------------------------------------------
      Navegación
      ------------------------------------------------------------ */
-  const VIEWS = ["resumen", "diagnostico", "flujo", "propuesta", "simulador", "implementacion", "documento"];
+  const VIEWS = ["resumen", "diagnostico", "flujograma", "flujo", "propuesta", "simulador", "implementacion", "documento"];
   function go(view) {
     if (!VIEWS.includes(view)) view = "resumen";
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
@@ -324,12 +324,14 @@
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
         <span class="tag" style="color:${a.aporta === "valor" ? "#3D6A4D" : "#183349"};border-color:${a.aporta === "valor" ? "#3D6A4D33" : "#18334933"};background:${a.aporta === "valor" ? "#3D6A4D0f" : "#1833490f"}">
         ${a.aporta === "valor" ? "Aporta valor" : "Control necesario"}</span>
+        ${a.condicional ? `<span class="tag" style="color:#8A5A1E;border-color:#8A5A1E33;background:#8A5A1E0f">Solo ruta de excepción</span>` : ""}
         ${a.paralelo.length ? `<span class="tag" style="color:#3D6A4D">En paralelo con ${a.paralelo.join(", ")}</span>` : ""}
       </div>
       <dl class="dl">
         <dt>Responsable</dt><dd><b>${esc(a.resp)}</b></dd>
         <dt>Sistemas</dt><dd>${esc(a.sys)}</dd>
-        <dt>Tiempo</dt><dd><b>${num(a.dur, 2)}</b> d de trabajo · <b>${num(a.wait, 2)}</b> d de espera</dd>
+        <dt>Tiempo</dt><dd><b>${num(a.fin - a.ini, 2)}</b> d de ventana · <b>${num(a.dur, 2)}</b> d de trabajo · <b>${num(a.wait, 2)}</b> d de espera</dd>
+        <dt>Ventana</dt><dd>día hábil <b>${num(a.ini, 2)}</b> a <b>${num(a.fin, 2)}</b> (${a.lane})</dd>
         <dt>Carga</dt><dd><b>${num(a.h, 1)}</b> h-hombre</dd>
       </dl>
       <div style="display:grid;gap:10px;margin:18px 0">
@@ -355,6 +357,370 @@
   function closeDrawer() {
     $("#drawer").classList.remove("open");
     $("#drawerScrim").classList.remove("open");
+  }
+
+  /* ------------------------------------------------------------
+     Bloque 3a · Flujograma de la propuesta
+     ------------------------------------------------------------ */
+  let dgmMode = "gantt";
+  const laneOf = (id) => O.carriles.find((c) => c.id === id) || { nombre: id, color: "#666" };
+  const faseOf = (id) => TOBE_PHASES.find((f) => f.id === id) || { nombre: id, color: "#666" };
+
+  let flowZoom = 1;
+
+  function renderFlowchart() {
+    const host = $("#flowChart");
+    if (!host || !window.OPS_FLOWCHART || !(window.OPSUI || {}).renderFlowchart) return;
+    const D = window.OPS_FLOWCHART;
+    host.innerHTML = window.OPSUI.renderFlowchart(D, "screen");
+    bindFlowNodes(host);
+    const docHost = $("#docFlow");
+    if (docHost) docHost.innerHTML = window.OPSUI.renderFlowchart(D, "print");
+    host.style.width = D.W + "px";
+    applyFlowZoom();
+  }
+
+  const FLOW_TO_ACT = {
+    A01: "A01", A02: "A02", A03: "A03", A04: "A04", A05: "A05", A06: "A06", A07: "A07",
+    A08: "A08", A09: "A09", A10: "A10", A11: "A11", A12: "A12", A13: "A13", C1: "C1"
+  };
+
+  function bindFlowNodes(host) {
+    const D = window.OPS_FLOWCHART;
+    const svg = host.querySelector("svg");
+    if (!svg || !D || typeof document.createElementNS !== "function" || typeof svg.appendChild !== "function") return;
+    try {
+      bindFlowNodesUnsafe(svg, D);
+    } catch (e) {
+      /* un DOM parcial no debe impedir que se pinte el diagrama */
+    }
+  }
+
+  function bindFlowNodesUnsafe(svg, D) {
+    // envuelve cada nodo en un grupo interactivo usando su caja
+    D.nodes.forEach((n) => {
+      if (!FLOW_TO_ACT[n.id]) return;
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "flow-hit");
+      g.setAttribute("data-act", FLOW_TO_ACT[n.id]);
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      const title = n.titleLines.join(" ");
+      g.setAttribute("aria-label", `Ver la ficha de ${n.id}: ${title}`);
+      const hit = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      hit.setAttribute("x", n.x - 2);
+      hit.setAttribute("y", n.y - 2);
+      hit.setAttribute("width", n.w + 4);
+      hit.setAttribute("height", n.h + 4);
+      hit.setAttribute("rx", "10");
+      hit.setAttribute("fill", "transparent");
+      g.appendChild(hit);
+      svg.appendChild(g);
+      g.addEventListener("click", () => openTo(FLOW_TO_ACT[n.id]));
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openTo(FLOW_TO_ACT[n.id]);
+        }
+      });
+      g.addEventListener("mouseenter", () => hit.setAttribute("fill", "rgba(24,51,73,.06)"));
+      g.addEventListener("mouseleave", () => hit.setAttribute("fill", "transparent"));
+    });
+  }
+
+  function applyFlowZoom() {
+    const host = $("#flowChart");
+    if (!host) return;
+    // zoom afecta la maquetación, así el desplazamiento y el ajuste funcionan dentro del marco
+    host.style.zoom = flowZoom;
+    const D = window.OPS_FLOWCHART;
+    const box = $("#flowScroll");
+    if (box && D) box.style.height = Math.max(320, Math.min(D.H * flowZoom + 28, 760)) + "px";
+    const lbl = $("#flowZoomLabel");
+    if (lbl) lbl.textContent = Math.round(flowZoom * 100) + " %";
+  }
+
+  function renderFlujograma() {
+    const total = Math.max(...TOBE.map((a) => a.fin));
+    const N = Math.ceil(total);
+    const col = 100 / (N * O.carriles.length);
+
+    $("#dgmGantt").classList.toggle("active", dgmMode === "gantt");
+    $("#dgmFlow").classList.toggle("active", dgmMode === "flow");
+    $("#dgmGanttWrap").style.display = dgmMode === "gantt" ? "" : "none";
+    $("#dgmFlowWrap").style.display = dgmMode === "flow" ? "" : "none";
+
+    /* Cabecera de fases */
+    const fases = TOBE_PHASES.map((f) => {
+      const items = TOBE.filter((a) => a.fase === f.id);
+      return { ...f, ini: Math.min(...items.map((a) => a.ini)), fin: Math.max(...items.map((a) => a.fin)) };
+    });
+    let head = '<div class="dgm-row-phase">';
+    head += '<div class="dgm-phase-label">Fase</div>';
+    head += '<div class="dgm-phase-track">';
+    fases.forEach((f) => {
+      const w = ((f.fin - f.ini) / total) * 100;
+      head += `<span class="dgm-phase-span" style="left:${(f.ini / total) * 100}%;width:${w}%;border-color:${f.color}55;background:${f.color}10;color:${f.color}">
+        ${f.id} · ${f.nombre}<i>${num(f.fin - f.ini, 1)} d</i></span>`;
+    });
+    head += "</div></div>";
+
+    /* Reticula de dias */
+    let days = '<div class="dgm-row-days"><div class="dgm-days-label">Días hábiles</div><div class="dgm-days-track">';
+    for (let d = 1; d <= N; d++) {
+      days += `<span class="dgm-day"><b>${d}</b><i>${num(d - 1, 0)}–${num(d, 0)}</i></span>`;
+    }
+    days += "</div></div>";
+
+    /* Filas por carril */
+    let rows = "";
+    let seq = 0;
+    const orden = [...TOBE].sort((a, b) => a.ini - b.ini || a.fin - b.fin);
+    O.carriles.forEach((c) => {
+      const items = TOBE.filter((a) => a.lane === c.id).sort((a, b) => a.ini - b.ini);
+      rows += `<div class="dgm-row">
+        <div class="dgm-lane" style="border-left:3px solid ${c.color}">
+          <b>${esc(c.nombre)}</b><span>${esc(c.sub)}</span>
+          <i>${items.length} act. · ${num(sum(items, "h"), 1)} h-hombre</i>
+        </div>
+        <div class="dgm-track">`;
+      // capa de días
+      for (let d = 0; d < N; d++) rows += `<span class="dgm-cell"></span>`;
+      // barras
+      items.forEach((a) => {
+        const i = orden.findIndex((x) => x.n === a.n);
+        const izq = (a.ini / total) * 100;
+        const ancho = ((a.fin - a.ini) / total) * 100;
+        const espera = a.wait > 0 ? Math.min(60, (a.wait / (a.fin - a.ini)) * 100) : 0;
+        const tIni = a.ini + a.dur;
+        rows += `<button class="dgm-bar${a.condicional ? " alt" : ""}" data-to="${a.n}" title="${esc(a.n)} · ${esc(a.act)}&#10;${esc(a.resp)}&#10;${num(a.ini, 2)} a ${num(a.fin, 2)} d · ${num(a.fin - a.ini, 2)} d · ${num(a.h, 1)} h-hombre${a.condicional ? "&#10;RUTA DE EXCEPCIÓN" : ""}"
+          style="left:${izq}%;width:${ancho}%;--c:${laneOf(a.lane).color}">
+          <span class="dgm-bar-fill" style="width:${100 - espera}%"></span>
+          <span class="dgm-bar-wait" style="width:${espera}%"></span>
+          <span class="dgm-bar-tag">${a.n}</span>
+        </button>`;
+      });
+      rows += `</div></div>`;
+    });
+
+    /* Compuertas como marcadores sobre el carril del G.I.T. */
+    let comp = "";
+    Object.entries(O.decisionesDiagrama).forEach(([k, d]) => {
+      const izq = (d.ini / total) * 100;
+      const ancho = Math.max(((d.fin - d.ini) / total) * 100, 3);
+      comp += `<div class="dgm-row dgm-row-gate">
+        <div class="dgm-lane" style="border-left:3px solid var(--copper)">
+          <b>${k}</b><span>${esc(d.pregunta)}</span></div>
+        <div class="dgm-track">
+          <button class="dgm-gate-mark" data-gate="${k}" style="left:${izq}%;width:${ancho}%" title="${esc(d.pregunta)}">
+            <span class="dgm-gate-diamond"></span><em>${k}</em>
+          </button>
+        </div></div>`;
+    });
+
+    const gridHtml = `<div class="dgm-grid">${head}${days}${rows}${comp}</div>`;
+    $("#dgmGanttWrap").innerHTML = gridHtml;
+    if ($("#docGantt")) $("#docGantt").innerHTML = gridHtml;
+
+    $("#dgmLegend").innerHTML =
+      O.carriles
+        .map(
+          (c) => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.nombre)}</span>`
+        )
+        .join("") +
+      `<span class="lg"><i class="dgm-swatch-wait"></i>Espera de tercero</span>` +
+      `<span class="lg"><i class="dgm-swatch-gate"></i>Compuerta de decisión</span>`;
+
+    $$("#dgmGanttWrap .dgm-bar").forEach((b) =>
+      b.addEventListener("click", () => openTo(b.dataset.to))
+    );
+    $$("#dgmGanttWrap .dgm-gate-mark").forEach((g) => {
+      const d = O.decisionesDiagrama[g.dataset.gate];
+      g.addEventListener("click", () => showGate(g.dataset.gate, d));
+    });
+
+    /* Vista de secuencia */
+    renderDgmFlow();
+
+    /* Pie */
+    $("#dgmFoot").innerHTML = `
+      <div><span class="tiny" style="text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);font-weight:800">Ruta crítica</span>
+        <b style="display:block;font-family:var(--serif);font-size:15px;margin-top:2px">A01 → A02 → A03 → A04 → A05 → A06 → [A07 ∥ A08 ∥ A09] → A10 → A11</b></div>
+      <div style="text-align:right">
+        <span class="tiny" style="text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);font-weight:800">Ciclo total</span>
+        <b style="display:block;font-family:var(--serif);font-size:22px;line-height:1.1">${num(total, 1)} d</b>
+      </div>`;
+
+    renderSeq();
+  }
+
+  /* Vista de secuencia: tarjetas en zigzag por fase */
+  function renderDgmFlow() {
+    let html = "";
+    O.flujoBandas.forEach((banda) => {
+      const f = faseOf(banda.id);
+      html += `<div class="dgm-band">
+        <div class="dgm-band-head">
+          <span class="phase-kicker" style="color:${f.color};background:${f.color}14">${f.id}</span>
+          <b>${esc(f.nombre)}</b><span>${esc(f.desc)}</span>
+        </div>
+        <div class="dgm-band-body">`;
+      banda.rows.forEach((row, ri) => {
+        html += `<div class="dgm-band-row">`;
+        row.forEach((cell) => {
+          if (cell.d) {
+            const d = O.decisionesDiagrama[cell.d];
+            html += `<div class="dgm-gate" style="--c:${laneOf(cell.lane).color}">
+              <span class="dgm-gate-lane">${laneOf(cell.lane).nombre}</span>
+              <b>${d.pregunta}</b>
+              <span class="dgm-gate-rule">${esc(d.regla)}</span>
+            </div>`;
+          } else {
+            const a = TOBE.find((x) => x.n === cell.n);
+            if (!a) return;
+            html += `<button class="dgm-card${a.condicional ? " alt" : ""}" data-to="${a.n}" style="--c:${laneOf(a.lane).color}">
+              <span class="dgm-card-lane">${laneOf(a.lane).nombre}${a.condicional ? " · excepción" : ""}</span>
+              <span class="dgm-card-id">${a.n}</span>
+              <b>${esc(a.act)}</b>
+              <span class="dgm-card-time">${num(a.ini, 2)} → ${num(a.fin, 2)} d · <b>${num(a.fin - a.ini, 2)} d</b></span>
+            </button>`;
+          }
+        });
+        html += `</div>`;
+        if (ri < banda.rows.length - 1)
+          html += `<div class="dgm-arrow"><span>↓</span></div>`;
+      });
+      html += `</div></div>`;
+    });
+    $("#dgmFlowWrap").innerHTML = html;
+    $$("#dgmFlowWrap [data-to]").forEach((b) =>
+      b.addEventListener("click", () => openTo(b.dataset.to))
+    );
+  }
+
+  function showGate(id, d) {
+    $("#drawerHead").innerHTML = `<div>
+      <div class="eyebrow" style="margin-bottom:8px">Compuerta ${id} · decisión del flujo</div>
+      <h3 style="font-size:20px;line-height:1.3">${esc(d.pregunta)}</h3></div>
+      <button class="drawer-close" aria-label="Cerrar" onclick="OPSUI.closeDrawer()">✕</button>`;
+    $("#drawerBody").innerHTML = `
+      <div class="note" style="margin-bottom:16px"><b>Regla de decisión.</b> ${esc(d.regla)}</div>
+      <dl class="dl">
+        <dt>Cuándo aparece</dt><dd>${esc(d.cuando || "Después de la actividad previa de la fase")}</dd>
+        <dt>Salida afirmativa</dt><dd>${esc(d.si || "Continúa el curso normal")}</dd>
+        <dt>Salida negativa</dt><dd>${esc(d.no || "Toma la ruta de excepción")}</dd>
+      </dl>
+      <p class="small" style="color:var(--ink-2)">Las decisiones no consumen tiempo propio: su duración es la de la
+      verificación que exigen (revisión de la matriz de competencias o del estudio previo). En el flujograma se
+      dibujan sobre el carril del G.I.T. de Contratación porque allí se verifica su cumplimiento.</p>`;
+    openDrawer();
+  }
+
+  /* Tabla de secuencia */
+  function renderSeq() {
+    const orden = [...TOBE].sort((a, b) => a.ini - b.ini || a.fin - b.fin);
+    const filasDoc = orden
+      .map((a, i) => {
+        const lane = laneOf(a.lane);
+        const fase = faseOf(a.fase);
+        return `<tr>
+        <td class="num">${String(i + 1).padStart(2, "0")}</td>
+        <td>${esc(lane.nombre)}</td>
+        <td><b>${a.n}</b> · ${esc(a.act)}</td>
+        <td>${fase.id}</td>
+        <td class="num">${num(a.ini, 2)}</td>
+        <td class="num">${num(a.fin, 2)}</td>
+        <td class="num"><b>${num(a.fin - a.ini, 2)}</b></td>
+        <td class="num">${num(a.h, 1)}</td>
+        <td class="tiny" style="font-family:var(--mono);color:var(--ink-3)">${a.reglas.join(" · ")}</td>
+      </tr>`;
+      })
+      .join("");
+
+    const filasSeq = orden
+      .map((a, i) => {
+        const lane = laneOf(a.lane);
+        const fase = faseOf(a.fase);
+        const par = a.paralelo.length ? `<span class="tag" style="color:#3D6A4D;border-color:#3D6A4D33;background:#3D6A4D0f">Paralelo</span>` : "";
+        const exc = a.condicional ? `<span class="tag" style="color:#8A5A1E;border-color:#8A5A1E33;background:#8A5A1E0f">Excepción</span>` : "";
+        return `<tr data-to="${a.n}" tabindex="0" role="button" aria-label="Ver detalle de ${a.n}">
+        <td class="num">${String(i + 1).padStart(2, "0")}</td>
+        <td><span class="lane-pill"><i style="background:${lane.color}"></i>${esc(lane.nombre)}</span>
+            <div class="tiny muted" style="margin-top:3px">${esc(a.resp)}</div></td>
+        <td><b>${a.n}</b> · ${esc(a.act)}
+            <div class="tiny muted" style="margin-top:3px">${esc(a.sys)} ${par}${exc}</div></td>
+        <td><span class="tiny" style="font-weight:800;letter-spacing:.05em;color:${fase.color}">${fase.id}</span>
+            <div class="tiny muted">${esc(fase.nombre)}</div></td>
+        <td class="num">${num(a.ini, 2)}</td>
+        <td class="num">${num(a.fin, 2)}</td>
+        <td class="num"><b>${num(a.fin - a.ini, 2)}</b></td>
+        <td class="num">${num(a.h, 1)}</td>
+        <td class="small" style="max-width:280px;color:var(--ink-2)">${esc(a.control)}</td>
+        <td class="tiny" style="font-family:var(--mono);color:var(--ink-3);white-space:nowrap">${a.reglas.join(" · ")}</td>
+      </tr>`;
+      })
+      .join("");
+    $("#seqTable").innerHTML = filasSeq;
+    if ($("#docSeq")) $("#docSeq").innerHTML = filasDoc;
+    $$("#seqTable tr").forEach((tr) => {
+      tr.addEventListener("click", () => openTo(tr.dataset.to));
+      tr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openTo(tr.dataset.to);
+        }
+      });
+    });
+    const footHtml = `<tr>
+      <td colspan="6"><b>Total del procedimiento</b> · ruta crítica, no suma de actividades en paralelo</td>
+      <td class="num"><b>${num(Math.max(...TOBE.map((a) => a.fin)), 1)}</b></td>
+      <td class="num"><b>${num(sum(TOBE.filter((a) => !a.condicional), "h"), 1)}</b></td>
+      <td colspan="2" class="tiny muted">13 actividades fijas + 1 condicional (C1: +2,0 h) · ${O.carriles.length} carriles · 5 fases</td>
+    </tr>`;
+    $("#seqFoot").innerHTML = footHtml;
+    if ($("#docSeqFoot"))
+      $("#docSeqFoot").innerHTML = `<tr>
+        <td colspan="6"><b>Total · ruta crítica</b></td>
+        <td class="num"><b>${num(Math.max(...TOBE.map((a) => a.fin)), 1)}</b></td>
+        <td class="num"><b>${num(sum(TOBE.filter((a) => !a.condicional), "h"), 1)}</b></td>
+        <td class="tiny muted">Ruta normal · +2,0 h si se activa C1</td>
+      </tr>`;
+
+    /* Ruta crítica */
+    const crit = ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A10", "A11"];
+    $("#critPath").innerHTML = crit
+      .map((n, i) => {
+        const a = TOBE.find((x) => x.n === n);
+        return `<div class="crit-step">
+          <span class="crit-n">${i + 1}</span>
+          <div><b>${a.n} · ${esc(a.act)}</b>
+          <span>${esc(laneOf(a.lane).nombre)} · ${num(a.fin - a.ini, 2)} d</span></div>
+        </div>`;
+      })
+      .join("");
+
+    /* Ventanas por fase */
+    $("#faseVentana").innerHTML = TOBE_PHASES.map((f) => {
+      const items = TOBE.filter((a) => a.fase === f.id);
+      const ini = Math.min(...items.map((a) => a.ini));
+      const fin = Math.max(...items.map((a) => a.fin));
+      return `<tr><td><span class="tiny" style="font-weight:800;color:${f.color}">${f.id}</span> ${esc(f.nombre)}</td>
+        <td class="num" style="font-family:var(--mono);font-size:11.5px">${num(ini, 2)} – ${num(fin, 2)}</td>
+        <td class="num">${num(fin - ini, 2)}</td><td class="num">${items.length}</td></tr>`;
+    }).join("");
+
+    /* Carga por carril */
+    $("#carrilCarga").innerHTML = O.carriles
+      .map((c) => {
+        const items = TOBE.filter((a) => a.lane === c.id);
+        if (!items.length) return "";
+        const dur = sum(items.filter((a) => !a.condicional), "h");
+        return `<tr><td><span class="lane-pill"><i style="background:${c.color}"></i>${esc(c.nombre)}</span></td>
+          <td class="num">${items.filter((a) => !a.condicional).length}${items.some((a) => a.condicional) ? " + " + items.filter((a) => a.condicional).length : ""}</td>
+          <td class="num">${num(dur, 1)} h</td>
+          <td class="num">${Math.round((dur / sum(TOBE.filter((x) => !x.condicional), "h")) * 100)} %</td></tr>`;
+      })
+      .join("");
   }
 
   /* ------------------------------------------------------------
@@ -621,11 +987,12 @@
     const cicloAjustado = 49.5 + (incompletas - 0.35) * 13;
     // Ciclo propuesto: 13,0 días en el escenario base; la integración y la completitud lo reducen
     // El costo de un Comité por sesión (2,2 d) se pondera por la fracción de casos que efectivamente pasa
+    // Escenario base: 10,5 días con 65 % de solicitudes completas, 15 % al Comité y 0 % de integración
     const cicloTobe =
-      8.8 +
+      9.0 +
       (simState.umbral / 100) * 2.0 +
-      (incompletas - 0.35) * 2.0 +
-      (1 - simState.integracion / 100) * 2.4;
+      (incompletas - 0.35) * 5.0 +
+      (1 - simState.integracion / 100) * 1.2;
     const reduccion = cicloAjustado - cicloTobe;
     const ahorroDias = reduccion * v;
     const ahorroHoras = (42.5 - 16) * v * (0.85 + (simState.integracion / 100) * 0.15);
@@ -776,6 +1143,23 @@
         setTimeout(() => window.print(), 250);
       } else window.print();
     });
+    const zoomIn = $("#flowZoomIn"), zoomOut = $("#flowZoomOut"), fit = $("#flowFit");
+    if (zoomIn) zoomIn.addEventListener("click", () => { flowZoom = Math.min(2.4, flowZoom + 0.15); applyFlowZoom(); });
+    if (zoomOut) zoomOut.addEventListener("click", () => { flowZoom = Math.max(0.35, flowZoom - 0.15); applyFlowZoom(); });
+    if (fit) fit.addEventListener("click", () => {
+      const box = $("#flowScroll");
+      const D = window.OPS_FLOWCHART;
+      if (box && D) flowZoom = Math.max(0.3, Math.min(1, (box.clientWidth - 4) / D.W));
+      applyFlowZoom();
+    });
+    $("#dgmGantt").addEventListener("click", () => {
+      dgmMode = "gantt";
+      renderFlujograma();
+    });
+    $("#dgmFlow").addEventListener("click", () => {
+      dgmMode = "flow";
+      renderFlujograma();
+    });
     $("#flowAsisSwitch").addEventListener("click", () => {
       flowMode = "asis";
       renderFlow();
@@ -796,10 +1180,12 @@
   /* ------------------------------------------------------------
      Arranque
      ------------------------------------------------------------ */
-  window.OPSUI = { go, openTo, closeDrawer };
+  window.OPSUI = Object.assign(window.OPSUI || {}, { go, openTo, closeDrawer, renderFlowchart: (window.OPSUI || {}).renderFlowchart });
   document.addEventListener("DOMContentLoaded", () => {
     renderResumen();
     renderDiagnostico();
+    renderFlujograma();
+    renderFlowchart();
     renderAsisFlow();
     renderTobeFlow();
     renderFlow();
