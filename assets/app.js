@@ -649,7 +649,7 @@
       .join("");
     $("#simVerdict").textContent =
       reduccion > 0
-        ? `Con ${simState.completitud} % de solicitudes completas y ${simState.integracion} % de integración, el trámite baja de ${num(cicloAjustado, 1)} a ${num(cicloTobe, 1)} días: ${Math.round((1 - cicloTobe / cicloAjustado) * 100)} % menos.`
+        ? `Con ${simState.completitud} % de solicitudes completas, ${simState.umbral} % de casos al Comité y ${simState.integracion} % de integración, el trámite baja de ${num(cicloAjustado, 1)} a ${num(cicloTobe, 1)} días: ${Math.round((1 - cicloTobe / cicloAjustado) * 100)} % menos.`
         : "El escenario conserva el ciclo actual: sin completitud ni integración, el rediseño no produce efecto.";
     // pequeña barra comparativa
     const w1 = 100;
@@ -707,7 +707,7 @@
     $("#docDate").textContent = today;
     $("#docResumen").innerHTML = `
       <p>El procedimiento <b>${O.meta.codigo}</b>, versión 007 del 13 de junio de 2024, regula el trámite interno de los contratos de prestación de servicios profesionales y de apoyo a la gestión de la Agencia Nacional de Infraestructura. El presente análisis lo descompone, lo contrasta con la normativa vigente y propone una secuencia simplificada que conserva todos los controles legales y reduce el ciclo de ${num(A.dias, 1)} a ${num(T.dias, 1)} días hábiles.</p>
-      <p>La versión vigente ejecuta <b>${A.acts} actividades</b> y <b>${A.decisiones} decisiones</b>, con <b>${num(A.hours, 1)} horas-hombre</b> de carga interna por contrato y hasta <b>${O.metricas.asis.handoffs} entregas entre responsables</b>. Siete de cada diez actividades son de control documental o de traslado de información, no de análisis. El trámite pierde días en tres puntos: el ciclo de revisión y ajustes del estudio previo, la convocatoria y sesión del Comité de Contratación, y la verificación en serie de los requisitos de ejecución.</p>
+      <p>La versión vigente ejecuta <b>${A.acts} actividades</b> y <b>${A.decisiones} decisiones</b>, con <b>${num(A.hours, 1)} horas-hombre</b> de carga interna por contrato y hasta <b>${O.metricas.asis.handoffs} entregas entre responsables</b>. Solo dos de las treinta y dos actividades —el radicado inicial y la numeración del proceso— no concentran desperdicio por sí mismas; las demás incorporan al menos una espera, una duplicidad o un reproceso. El trámite pierde días en tres puntos: el ciclo de revisión y ajustes del estudio previo, la convocatoria y sesión del Comité de Contratación, y la verificación en serie de los requisitos de ejecución.</p>
       <p>La secuencia propuesta reorganiza el procedimiento en cinco fases y <b>${T.acts} actividades</b>, con cuatro decisiones y un expediente único digital. El ahorro no proviene de suprimir controles legales, sino de eliminar reprocesos, paralelizar lo que la norma no exige en serie, automatizar los registros repetidos y reservar las instancias colegiadas para los casos que realmente las requieren. El resultado esperado es un ciclo de <b>${num(T.dias, 1)} días hábiles</b> con la misma cobertura normativa.</p>`;
 
     $("#docHallazgos").innerHTML = O.problems

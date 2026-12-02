@@ -117,19 +117,19 @@ OPS.tagDefs = {
 OPS.asis = [
   { n: 1, fase: "F1", act: "Solicitar por correo la creación de usuario en SIGEP", resp: "Enlace de la vicepresidencia u oficina", sys: "Correo electrónico", d: 0.25, q: 0.5, h: 0.5, tags: ["espera"], nota: "El trámite empieza con una gestión administrativa de cuentas, no con la necesidad." },
   { n: 2, fase: "F1", act: "Crear usuario en SIGEP e informar por correo", resp: "Colaborador del G.I.T. de Contratación", sys: "SIGEP · Correo", d: 0.5, q: 0.25, h: 0.5, tags: ["duplicidad"], nota: "El G.I.T. administra cuentas de terceros; la plataforma permite autogestión del candidato." },
-  { n: 3, fase: "F1", act: "Solicitar la revisión y aprobación de la hoja de vida en SIGEP", resp: "Enlace de la vicepresidencia u oficina", sys: "Correo electrónico", d: 0.25, q: 0.25, h: 0.5, tags: ["duplicidad", "espera"], nota: "Segunda comunicación para un mismo documento." },
-  { n: 4, fase: "F1", act: "Revisar la hoja de vida en SIGEP contra los soportes", resp: "Colaborador del G.I.T. de Contratación", sys: "SIGEP", d: 1, q: 0.5, h: 2, tags: ["reproceso"], nota: "La revisión se repite luego dentro del estudio previo." },
+  { n: 3, fase: "F1", act: "Solicitar la revisión y aprobación de la hoja de vida en SIGEP", resp: "Enlace de la vicepresidencia u oficina", sys: "Correo electrónico", d: 0.25, q: 0.25, h: 0.5, tags: ["duplicidad"], nota: "Segunda comunicación para un mismo documento." },
+  { n: 4, fase: "F1", act: "Revisar la hoja de vida en SIGEP contra los soportes", resp: "Colaborador del G.I.T. de Contratación", sys: "SIGEP", d: 1, q: 0.5, h: 2, tags: ["duplicidad"], nota: "La revisión se repite luego dentro del estudio previo." },
   { n: 5, fase: "F1", act: "Solicitar a la persona candidata actualizar su hoja de vida", resp: "Enlace de la vicepresidencia u oficina", sys: "Correo electrónico", d: 1, q: 0.5, h: 0.5, tags: ["espera"], nota: "La corrección depende de un tercero y no tiene plazo propio." },
-  { n: 6, fase: "F1", act: "Informar la solicitud de ajuste a la vicepresidencia u oficina", resp: "Profesional del G.I.T. de Contratación", sys: "Correo electrónico", d: 0.25, q: 0.25, h: 0.5, tags: ["reproceso"], nota: "Cuarta comunicación del mismo ciclo de hoja de vida." },
+  { n: 6, fase: "F1", act: "Informar la solicitud de ajuste a la vicepresidencia u oficina", resp: "Profesional del G.I.T. de Contratación", sys: "Correo electrónico", d: 0.25, q: 0.25, h: 0.5, tags: ["duplicidad"], nota: "Cuarta comunicación del mismo ciclo de hoja de vida." },
   { n: 7, fase: "F1", act: "Solicitar al Coordinador la aprobación de la hoja de vida", resp: "Profesional de apoyo del G.I.T.", sys: "Correo electrónico", d: 0.25, q: 0.25, h: 0.5, tags: ["control"], nota: "Escalamiento interno para una verificación documental." },
   { n: 8, fase: "F1", act: "Aprobar la hoja de vida y remitir la aprobación por correo", resp: "Coordinador del G.I.T. de Contratación", sys: "Correo electrónico", d: 0.5, q: 0.25, h: 1, tags: ["control"], nota: "Tercer acto sobre el mismo documento: revisar, solicitar y aprobar." },
-  { n: 9, fase: "F2", act: "Radicar la solicitud de contratación (GCOP-F-039) con estudio previo y anexos", resp: "Coordinador del G.I.T., gerente u oficina asesora", sys: "Sistema de Gestión Documental", d: 0.5, q: 0.5, h: 3, tags: ["duplicidad"], nota: "El estudio previo se radica como paquete documental, no como dato estructurado." },
+  { n: 9, fase: "F2", act: "Radicar la solicitud de contratación (GCOP-F-039) con estudio previo y anexos", resp: "Coordinador del G.I.T., gerente u oficina asesora", sys: "Sistema de Gestión Documental", d: 0.5, q: 0.5, h: 3, tags: [], nota: "El estudio previo se radica como paquete documental, no como dato estructurado." },
   { n: 10, fase: "F2", act: "Asignar la solicitud al profesional responsable", resp: "Coordinador del G.I.T. de Contratación", sys: "Sistema de Gestión Documental", d: 0.25, q: 0.5, h: 0.5, tags: ["espera"], nota: "Asignación manual; depende de disponibilidad del coordinador." },
   { n: 11, fase: "F2", act: "Revisar el estudio previo y los anexos (aspectos jurídicos)", resp: "Profesional asignado del G.I.T.", sys: "Sistema de Gestión Documental", d: 5, q: 0.5, h: 8, tags: ["cuello"], nota: "Plazo interno de hasta cinco días hábiles; en la práctica es el principal cuello de botella." },
   { n: 12, fase: "F2", act: "Solicitar por correo los ajustes o la información pendiente", resp: "Profesional asignado del G.I.T.", sys: "Correo electrónico", d: 0.5, q: 0.5, h: 1, tags: ["reproceso"], nota: "Observaciones fuera del expediente: no quedan trazadas en el sistema." },
   { n: 13, fase: "F2", act: "Radicar los ajustes mediante memorando (plazo de cinco días)", resp: "Coordinador del G.I.T., gerente u oficina asesora", sys: "SGD · Memorando GADF-F-030", d: 5, q: 0.5, h: 2, tags: ["reproceso", "cuello"], nota: "El memorando reemplaza un cargue al expediente y consume el plazo completo." },
   { n: 14, fase: "F2", act: "Comunicar la devolución de la solicitud con las razones", resp: "Profesional asignado del G.I.T.", sys: "Sistema de Gestión Documental", d: 0.5, q: 0.25, h: 1, tags: ["reproceso"], nota: "La devolución reinicia el trámite desde la radicación." },
-  { n: 15, fase: "F3", act: "Diligenciar la herramienta de numeración de procesos y contratos", resp: "Profesional asignado del G.I.T.", sys: "Herramienta de numeración", d: 0.25, q: 0.25, h: 0.5, tags: ["duplicidad"], nota: "Consecutivo digitado en una herramienta separada del SGD." },
+  { n: 15, fase: "F3", act: "Diligenciar la herramienta de numeración de procesos y contratos", resp: "Profesional asignado del G.I.T.", sys: "Herramienta de numeración", d: 0.25, q: 0.25, h: 0.5, tags: [], nota: "Consecutivo digitado en una herramienta separada del SGD." },
   { n: 16, fase: "F3", act: "Crear el expediente contractual en el SGD e incorporar los datos", resp: "Colaborador del G.I.T. de Contratación", sys: "SGD · Herramienta de numeración", d: 0.5, q: 0.5, h: 1, tags: ["duplicidad"], nota: "Primer toque del expediente; se repetirá en las actividades 31 y 32." },
   { n: 17, fase: "F3", act: "Solicitar la convocatoria del Comité de Contratación", resp: "Vicepresidente del área", sys: "Correo electrónico", d: 0.5, q: 2, h: 1, tags: ["cuello"], nota: "Convocatoria manual sujeta al calendario del Comité." },
   { n: 18, fase: "F3", act: "Devolver la solicitud si el Comité no recomienda continuar", resp: "Profesional del G.I.T. de Contratación", sys: "Sistema de Gestión Documental", d: 0.25, q: 0.25, h: 0.5, tags: ["control"], nota: "Ruta de salida sin indicadores ni causa raíz." },
@@ -168,7 +168,7 @@ OPS.problems = [
     acts: "Actividades 1–8",
     detalle:
       "Crear usuario, solicitar revisión, revisar, pedir actualización, informar, solicitar aprobación y aprobar: siete pasos y cinco comunicaciones para un documento que después se vuelve a examinar dentro del estudio previo.",
-    impacto: "≈ 3,3 días de espera y 5,5 h-hombre por contrato",
+    impacto: "≈ 4,8 días entre trabajo y espera · 6,0 h-hombre por contrato",
     solucion: "Carga única por el candidato + validación dentro del concepto integral (A02–A03)."
   },
   {
@@ -178,7 +178,7 @@ OPS.problems = [
     acts: "Actividades 12–14",
     detalle:
       "Las observaciones se envían por correo, el área responde con memorando en un plazo de cinco días y, si no lo hace, la solicitud se devuelve. El reloj se reinicia y nadie mide la causa raíz.",
-    impacto: "≈ 7,2 días por cada devolución · 35 % de los casos",
+    impacto: "≈ 5,2 días de espera por cada ajuste · 3,0 h-hombre",
     solucion: "Validador de completitud y devolución única dentro del expediente, con reloj detenido (D01)."
   },
   {
@@ -188,7 +188,7 @@ OPS.problems = [
     acts: "Actividades 17–19",
     detalle:
       "La convocatoria es manual y la sesión depende de agenda. La normativa no exige que todo contrato de prestación de servicios pase por el Comité: es una decisión interna que puede parametrizarse por umbral y excepción.",
-    impacto: "≈ 3 a 5 días de espera por contrato",
+    impacto: "≈ 3,7 días de espera por contrato · 3,0 h-hombre",
     solucion: "Comité por excepción con umbral y causales objetivas; aprobación por matriz de delegación (D02–A04)."
   },
   {
@@ -198,7 +198,7 @@ OPS.problems = [
     acts: "Actividades 16, 31 y 32",
     detalle:
       "Tres toques del mismo expediente, más una carpeta física residual. Los documentos faltantes se detectan al final, cuando el contrato ya está perfeccionado.",
-    impacto: "≈ 2,3 días y 4 h-hombre · riesgo de expediente incompleto",
+    impacto: "≈ 2,3 días y 4,0 h-hombre · riesgo de expediente incompleto",
     solucion: "Expediente único digital que nace al radicar y se indexa automáticamente (A02, A05, A11)."
   },
   {
@@ -208,7 +208,7 @@ OPS.problems = [
     acts: "Actividades 22–25 y 32",
     detalle:
       "Cargar, revisar, informar ajustes, aprobar y volver a incorporar copia. En contratación directa las garantías no son obligatorias: su exigencia debe justificarse en los estudios previos (Decreto 1082 de 2015, art. 2.2.1.2.1.4.5).",
-    impacto: "≈ 4,4 días · hasta 3 h-hombre",
+    impacto: "≈ 4,2 días entre trabajo y espera · 3,0 h-hombre",
     solucion: "Decisión de garantías en el estudio previo y, si se exigen, un solo acto de suscripción y aprobación (A07)."
   },
   {
@@ -218,7 +218,7 @@ OPS.problems = [
     acts: "Actividades 26–29",
     detalle:
       "Póliza, ARL, registro presupuestal e inducción en seguridad y salud en el trabajo se revisan uno tras otro. El acta de inicio espera al último eslabón aunque los demás estén listos.",
-    impacto: "≈ 2 a 5 días de espera",
+    impacto: "≈ 5,5 días entre trabajo y espera · 3,5 h-hombre",
     solucion: "Tablero de requisitos en paralelo con semáforo; el acta se habilita cuando todo está en verde (A08–A09)."
   },
   {
@@ -228,7 +228,7 @@ OPS.problems = [
     acts: "Actividades 15, 16, 20, 27 y 30",
     detalle:
       "SECOP II, el Sistema de Gestión Documental, SIGEP y la herramienta de numeración se alimentan manualmente con el mismo objeto, valor, plazo y supervisor.",
-    impacto: "≈ 2,3 días y 6,5 h-hombre · riesgo de inconsistencia",
+    impacto: "≈ 1,7 días y 4,0 h-hombre · riesgo de inconsistencia",
     solucion: "Dato único y registro automático entre plataformas (A05 y A10)."
   },
   {
